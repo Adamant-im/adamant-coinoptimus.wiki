@@ -65,5 +65,65 @@ To disable ladder module:
 This command stops the module, but keeps ld-type orders open
 To close open ld orders, admin runs `/clear cl` command
 
+## Work algorithm
 
+**Example**
+
+Current order book:
+
+
+Command: `/enable ladder 100 USDT 6 1%`
+
+Bot steps:
+- Calculate middle price: `(0.100 + 0.090) /2 = 0.095`
+—
+- Place the first bid as `0.095 – 1% = 0.094`, amount `~99 USDT`
+- Place the second bid as `0.094 – 1% = 0.093`, amount `~100 USDT`
+- Place the third bid as `0.093 – 1% = 0.092`, amount `~101 USDT`
+- Place the 4th bid as `0.092 – 1% = 0.091`, amount `~101 USDT`
+- Place the 5th bid as `0.091 – 1% = 0.090`, amount `~100 USDT`
+- Place the 6th bid as `0.090 – 1% = 0.089`, amount `~100 USDT`
+—
+- Place the first ask as `0.095 + 1% = 0.096`, amount `~99 USDT`
+- Place the second ask as `0.096 + 1% = 0.097`, amount `~100 USDT`
+- Place the third ask as `0.097 + 1% = 0.098`, amount `~101 USDT`
+- Place the 4th ask as `0.098 + 1% = 0.099`, amount `~101 USDT`
+- Place the 5th ask as `0.099 + 1% = 0.100`, amount `~101 USDT`
+- Place the 6th ask as `0.100 + 1% = 0.101`, amount `~101 USDT`
+
+Result order book:
+
+## Managing orders ld orders
+
+- ld-orders are stored in local DB with their states:
+    - Not placed, with a reason:
+    - Unable to calculate amount
+    - Not enough balances
+    - No order id returned
+    - Open
+    - Filled
+    - Partly filled
+    - Cancelled
+    - Missed
+    - To be removed
+    - Removed
+- A bot constantly checks if all of ld-orders open
+    - If not, it restores orders in Cancelled and Not placed states
+        - Also on bot restart
+    - If there is not enough balance to place ld-order, a bot notifies, set them in ‘Not placed’ state and try to place it again on next check
+- A bot replaces fully filled orders according to ladder/grid strategy
+    - Ld-order can be filled not only by a third party, but by a bot itself—for example by MM with ‘orderbook’ strategy, or by the `/make price` command. It doesn’t influence strategy.
+- `/clear all` and `/clear ld` commands closes all open ld-orders
+    - Set them in Cancelled state
+    - If ladder module is active, it will restore ld-orders on next check
+- `/disable` ladder will disable the module, and reset all ladder orders state and history
+    - It will not close opened ld-order. To close them, user can run `/clear all` or `/clear ld` additionally
+    - Next `/enable ladder` will create a new grid of ld-orders, not connected to previous one
+
+## Development pricing
+
+- $4000
+- Time estimate: 10–14 days
+
+These features will work on all supported exchanges.
 
