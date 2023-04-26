@@ -142,3 +142,26 @@ _Example_
 
 `Resfinex value of 2.05 BTC:` <br />
 `Bid: 55 403.62800000 USDT, ask: 55 434.05000000 USDT.`
+
+## `/START`
+Starts the market-making. <br />
+Before you start the market-making, set trading intervals with `/interval` and amounts with `/amount` commands. See current parameters with `/params` command.
+
+On start, the bot will tell you which options are enabled, and which are not. You can enable and disable them with `/enable` and `/disable` commands.
+
+Possible market-making strategies:
+
+- Spread—trade in spread only. The bot places orders at prices between bid and ask, and fits them by itself. If a spread is below minimal, it notifies you, and stops market making until spread appers again. Using this strategy means lower risk of assets loss. A percent of buy-type orders set with `/buyPercent`.
+- Orderbook—trade from the order book only. The bot buys and sells from the order book. Trading looks realistic, but risk of assets loss is higher. If liquidity is enabled with `/enable` liq, the bot can trade with itself, reducing the risks. I don’t recommend using this strategy if liquidity is disabled—the bot will buy high, sell low, enhance spread and loose assets.
+- Optimal—default strategy. If liquidity is set, the bot will trade both in spread and from the order books. If liquidity is disabled, the bot uses Spread strategy.
+The command starts market-making for exchange and pair of the config. It is necessary to set up API keys as well.
+
+_Format_
+
+`/start mm [strategy]`
+
+If you omit a strategy, the bot chooses Optimal.
+
+`/start mm optimal`
+
+Starting market making & order book building & liquidity and spread maintenance with optimal policy for `ADM/USDT` pair. Price watching is disabled—type `/enable` pw to enable.
