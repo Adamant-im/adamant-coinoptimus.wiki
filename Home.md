@@ -1,3 +1,5 @@
-Welcome to the adamant-coinoptimus wiki!
+Welcome to the adamant-coinoptimus wiki! We currently have documentation on the following topics:
 
-It's a stub.
+* [Commands](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Commands)
+* 
+
