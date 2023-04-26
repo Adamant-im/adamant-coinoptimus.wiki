@@ -236,3 +236,87 @@ _Example_
 `/buyPercent 65`
 
 Set to make market with 65% of buy orders for `ADM/USDT` pair. Order book building is set to 35% of buy orders.
+
+## `/ENABLE`
+Enables market-making options. <br />
+You can enable options while the bot is running, and while it is stopped. Options mean only if market-making is running with `/start mm` command. If market-making isn’t running, options will be paused also.
+
+Available options:
+
+- ob — dynamic order book building. The bot places and cancels orders in the order books, simulating real traders activity. Set order amounts with `/amount` and percent of orders to sell and to buy with `/buyPercent` commands.
+- liq — maintain spread and liquidity. The bot will place orders in the order books to maintain a spread with volume you need. Note: if you’ll place much to buy, someone can sell tokens to your bot. The bot will re-supply liquidity while it has enough balance.
+- pw — control the token’s price in the low-high range. The bot will avoid buying high and selling low. It will check a price for orders of types mm, liq, ob. See `/orders`. If a price moves out of the range, the bot will set a price back if balances are enough—the bot will buy or sell tokens. The price range can be set in any currency, then the bot will convert it into the currency of the trading pair. The bot knows how to control arbitrage—and by launching bots on all token’s trading pairs, they will maintain the same price on all exchanges.
+
+_Format_
+
+`/enable [option] [parameters]`
+
+ob:
+
+`/enable ob [amount of orders]`
+
+If you omit the amount of orders, the bot will use a previous value. The initial value depends on exchange. See `mm_orderBookOrdersCount` parameter in the reply to `/params` command.
+
+_Example_
+
+`/enable ob 20`
+
+Order book building is enabled for `ADM/USDT` pair with 20 maximum number of orders.
+
+liq:
+
+`/enable liq [spread%] [amount-1] [coin-1] [amount-2] [coin-2] [trend]`
+
+Possible trend values are uptrend, downtrend, middle (default). Trend means where to place liquidity orders relative to current bid-sell. In case of uptrend, the token price will tend to grow, but at the same time the bot will spend more quote-coins, that is, purchase your tokens.
+
+_Example_
+
+`/enable liq 1.5% 200 ADM 2 USDT middle`
+
+Liquidity and spread maintenance is enabled for `ADM/USDT` pair with 200 ADM asks (sell) and 2 USDT bids (buy) within 1.5% spread & middle trend.
+
+pw:
+
+`/enable pw [low-high] [coin]`
+
+`/enable pw [price] [coin] [deviation%]`
+
+You can set a range from low to high, or set a price with a deviation in percent.
+
+`/enable pw [trading pair]@[exchange] [deviation%] [policy]`
+
+If you trade a token on several trading pairs or exchanges, I recommend setting the leading trading pair in a numerical range, and targeting the rest to the leading trading pair. When a bot receives a price range from another trading pair, it will use direct bid and ask under the strict policy, or guess the real prices under the smart policy.
+
+For example, with such an order book strict gives the 0.0122–0.0128 range, and smart gives the 0.0114–0.0133 range:
+
+![image](https://user-images.githubusercontent.com/50330577/234618527-8e9b5ca2-8e08-4128-95b2-c89df30bac2d.png)
+
+The bot will show current price information and ask for a confirmation. If you agree, confirm with `/y` command.
+
+Example
+
+`/enable pw 0.0045-0.0145 USDT`
+
+`/enable pw 0.0095 USDT 47%`
+
+`Are you sure to enable Price watching for ADM/USDT pair from 0.005035 to 0.013965 USDT (global rate)—47.00% price deviation?`<br/>
+`Confirm with /y command or ignore.`
+
+`Global market rates for ADM:` <br/>
+`ADM/USD: 0.01162428, ADM/RUB: 0.86012116, ADM/EUR: 0.00948753, ADM/CNY: 0.07504373, ADM/JPY: 1.20059821, ADM/BTC: 3.7e-7, ADM/ETH: 0.00001135.`
+
+`Resfinex rates for ADM/USDT pair:`<br/>
+`Bid: 0.011570, ask: 0.011708.`
+
+_Example_
+
+`/enable pw ADM/USDT@Bit-Z 0.5% smart`
+
+`Are you sure to enable Price watching for ADM/USDT pair based on ADM/USDT@Bit-Z with smart policy and 0.50% deviation?`<br/> 
+`Confirm with /y command or ignore.`
+
+`Global market rates for ADM:` <br />
+`ADM/USD: 0.01154775, ADM/RUB: 0.85445844, ADM/EUR: 0.00942507, ADM/CNY: 0.07454966, ADM/JPY: 1.19269391, ADM/BTC: 3.6e-7, ADM/ETH: 0.00001112.`
+
+`Resfinex rates for ADM/USDT pair:` <br />
+`Bid: 0.011488, ask: 0.011573.`
