@@ -165,3 +165,18 @@ If you omit a strategy, the bot chooses Optimal.
 `/start mm optimal`
 
 Starting market making & order book building & liquidity and spread maintenance with optimal policy for `ADM/USDT` pair. Price watching is disabled—type `/enable` pw to enable.
+
+## `/STOP`
+Stops (pauses) market-making.
+
+The bot leaves all active orders as is. To cancel them, use `/clear` command.
+
+_Format_
+
+`/stop mm`
+
+_Example_
+
+`/stop mm`
+
+Market making, order book building, liquidity and spread maintenance, price watching for `ADM/USDT` pair are disabled now.
