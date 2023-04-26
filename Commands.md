@@ -72,3 +72,28 @@ Orders in my database: <br />
 `Orders which are not in my database (Unknown orders): 0 (−29).`
 
 
+## `/STATS`
+Shows stats on a trading pair. <br />
+Information includes general trading statistics for a day, and market-making stats for a day, a month, and for all the time.
+
+`/stats` command uses the exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
+
+_Format_
+
+`/stats [trading pair]`
+
+If you omit trading pair, a bot will use pair from the config-file.
+
+_Example_
+
+`/stats adm/usdt`
+
+`Resfinex 24h stats for ADM/USDT pair:` <br />
+`Vol: 68 956.18 ADM & 690.848578 USDT.` <br />
+`Low: 0.009470, high: 0.010455, delta: 0.000985 USDT (9.89%).` <br />
+`Bid: 0.009557, ask: 0.009584, spread: 0.000027 USDT (0.28%).`
+
+`Market making stats for ADM/USDT pair:` <br />
+`24h: 742 orders with 68 277.88 ADM and 685.511816 USDT,`  <br />
+`30d: 18018 orders with 2 012 408.19 ADM and 20 670.789837 USDT,`  <br />
+`all time: 139591 orders with 96 741 870.44 ADM and 995 097.123482 USDT.`
