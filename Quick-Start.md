@@ -33,7 +33,7 @@ To start trading with Ladder/ Grid strategy, use:
 - `Price` is a float number with precision depending on exchange
 - `[mid {MIDPRICE} COIN2]` — optional middle price setting. If not set, midprice will be `(hb + la) / 2`
 
-The command asks for a confirmation before run
+The command asks for a confirmation before run.
 
 _Example_
 
