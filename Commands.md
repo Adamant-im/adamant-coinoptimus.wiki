@@ -199,3 +199,22 @@ _Example_
 `/amount 1-250`
 
 Set to make market with amounts from 1 to 250 ADM for `ADM/USDT` pair.
+
+## `/INTERVAL`
+Sets time range (a minimum and a maximum time) between market-making orders. </br>
+
+By decreasing this value, you will increase the trading volume—market-making orders will be placed more often. See also `/amount`.
+
+The command sets intervals for exchange and pair of the config.
+
+_Format_
+
+`/interval [min-max] [unit]`
+
+Time unit can be sec (default), min, hour.
+
+_Example_
+
+`/interval 3-210 sec`
+
+Set to make market in intervals from 3 to 210 sec for `ADM/USDT` pair.
