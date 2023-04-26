@@ -181,43 +181,6 @@ _Example_
 
 Market making, order book building, liquidity and spread maintenance, price watching for `ADM/USDT` pair are disabled now.
 
-## `/INTERVAL`
-Sets time range (a minimum and a maximum time) between market-making orders. </br>
-
-By decreasing this value, you will increase the trading volume—market-making orders will be placed more often. See also `/amount`.
-
-The command sets intervals for exchange and pair of the config.
-
-_Format_
-
-`/interval [min-max] [unit]`
-
-Time unit can be sec (default), min, hour.
-
-_Example_
-
-`/interval 3-210 sec`
-
-Set to make market in intervals from 3 to 210 sec for `ADM/USDT` pair.
-
-## `/BUYPERCENT`
-Sets a percent of buy and sell market-making orders.<br />
-By increasing this value, you will increase the number of token purchases and decrease the number of sales.
-
-For ob-orders, a higher value means more of sell-orders in the order book, and a less of buy-orders. See `/enable` ob.
-
-The command sets value for exchange and pair of the config.
-
-_Format_
-
-`/buyPercent [percent]`
-
-_Example_
-
-`/buyPercent 65`
-
-Set to make market with 65% of buy orders for `ADM/USDT` pair. Order book building is set to 35% of buy orders.
-
 ## `/ENABLE`
 Enables market-making options. <br />
 You can enable options while the bot is running, and while it is stopped. Options mean only if market-making is running with `/start mm` command. If market-making isn’t running, options will be paused also.
@@ -384,38 +347,6 @@ Sell 200 ADM at a market price.
 
 `Order placed to sell 200.0000 ADM at Market Price on ADM/BTC market. Order Id: 11368932445.`
 
-## `/MAKE`
-Changes the parameter of a trading pair. <br />
-The `/make price` command places a buy or sell order in such a way as to change the token price.
-
-When placing an order, the bot saves it in the internal storage with the type man. See `/orders`.
-
-The `/make price` places an order “manually” and does not depend on the market-making. I do not recommend using this command with active market-making with enabled price watching—instead, correct price watching with the `/enable` pw command.
-
-The command makes the price on the pair trading pair on the exchange of the configuration file.
-
-Before executing the command, the bot will show the current information on the token price and ask for confirmation. If you agree, send the `/y` command.
-
-_Format_
-
-`/make price [price]`
-
-_Example_
-
-`/make price 0.0119`
-
-`Are you sure to make ADM/USDT price of 0.0119 USDT? I am going to sell 699.545004 ADM for 8.53103883 USDT.`
-
-`Warning: Price watcher is enabled for ADM/USDT from 0.00600000 to 0.01550000 USDT.`
-
-`Confirm with /y command or ignore.`
-
-`Global market rates for ADM:`
-`ADM/USD: 0.01086942, ADM/RUB: 0.80268438, ADM/EUR: 0.00887441, ADM/CNY: 0.07080874, ADM/JPY: 1.12042521, ADM/BTC: 3.8e-7, ADM/ETH: 0.00001485.`
-
-`Atomars rates for ADM/USDT pair:`<br/>
-`Bid: 0.01227720, ask: 0.01238879.`
-
 ## `/CLEAR`
 Cancel active orders on a trading pair.
 The list of active orders available with `/orders` command.
@@ -471,47 +402,6 @@ _Example_
 `/deposit adm`
 
 `The deposit address for ADM: U9697541665761260814.`
-
-## `/PARAMS`
-Shows current market-making parameters. <br />
-The command shows parameters for the exchange you’ve specified in the exchange field of config-file. The bot stores parameters for every exchange in a separate file `/trade/tradeParams_{exchange}.js`.
-
-I don’t recommend to change parameters in the file directly. If you are going to do this, stop the bot application first.
-
-_Format_
-
-`/params`
-
-_Example_
-
-`/params`
-
-`I am set to work with ADM/USDT pair on Resfinex. Current trading settings:`
-
-`{` <br />
-`"mm_buyPercent": 0.65,` <br />
-`"mm_minInterval": 3000,` <br />
-`"mm_maxInterval": 210000,` <br />
-`"mm_isActive": true,` <br />
-`"mm_minAmount": 1,` <br />
-`"mm_maxAmount": 250,` <br />
-`"mm_isOrderBookActive": true,` <br />
-`"mm_orderBookHeight": 19,` <br />
-`"mm_orderBookOrdersCount": 20,` <br />
-`"mm_Policy": "optimal",` <br />
-`"mm_isLiquidityActive": true,` <br />
-`"mm_liquiditySellAmount": 200,` <br />
-`"mm_liquidityBuyQuoteAmount": 2,` <br />
-`"mm_liquiditySpreadPercent": 1.5,` <br />
-`"mm_liquidityTrend": "middle",` <br />
-`"mm_isPriceWatcherActive": false,` <br />
-`"mm_priceWatcherLowPrice": 0.0045,` <br />
-`"mm_priceWatcherMidPrice": 1,` <br />
-`"mm_priceWatcherHighPrice": 0.0145,` <br />
-`"mm_priceWatcherDeviationPercent": 2,` <br />
-`"mm_priceWatcherSource": "const",` <br />
-`"mm_priceWatcherAction": "fill"` <br />
-`}` <br />
 
 ## `/VERSION`
 Shows the bot's application version. <br />
