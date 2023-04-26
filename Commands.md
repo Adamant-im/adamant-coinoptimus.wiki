@@ -180,3 +180,22 @@ _Example_
 `/stop mm`
 
 Market making, order book building, liquidity and spread maintenance, price watching for `ADM/USDT` pair are disabled now.
+
+## `/AMOUNT`
+
+Sets token amounts for placing market-making orders. <br />
+Set a minimum and a maximum amounts the bot will place in one order of type mm and ob. See `/start mm` and `/enable ob` commands.
+
+By increasing this value, you will increase the trading volume and the volume of orders in the order books. The higher this value, the more assets the bot needs on its balances. See also `/interval`.
+
+The command sets amounts for exchange and pair of the config.
+
+_Format_
+
+`/amount [min-max]`
+
+_Example_
+
+`/amount 1-250`
+
+Set to make market with amounts from 1 to 250 ADM for `ADM/USDT` pair.
