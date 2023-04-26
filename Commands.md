@@ -372,3 +372,33 @@ Buy ADM for 0.01 BTC at a market price.
 Buy 200 ADM at a market price.
 
 `Order placed to buy 200.00 ADM at Market Price on ADM/BTC market. Order Id: 1jnuw2drCgx2ph0NASIw.`
+
+## `/SELL`
+Places an order to sell tokens. <br />
+Sells tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about sell orders in the internal database with man type. See `/orders`.
+
+The `/sell` command is a “manual” buy order, and independent from market-making.
+
+Depending on the price, a placed order can go to the order book or executes immediately.
+
+_Format_
+
+`/sell [trading pair] [amount= or quote=] [price=]`
+
+If you omit a trading pair, a bot will place an order for pair from the config-file.
+
+If you have not specified a price, the bot will place an order at a market price. Same as price=market.
+
+You can set a volume in tokens (amount), or in quote-currency (quote). Note: on some exchanges, selling at market price available only with amount. Note: for `ADM/BTC`, ADM token is a base, and BTC is a quote currency.
+
+_Examples_
+
+`/sell ADM/BTC amount=200 price=0.00000224`
+
+Sell 200 ADM at 0.00000224 BTC price.
+
+`/sell ADM/BTC amount=200`
+
+Sell 200 ADM at a market price.
+
+`Order placed to sell 200.0000 ADM at Market Price on ADM/BTC market. Order Id: 11368932445.`
