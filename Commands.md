@@ -320,3 +320,21 @@ _Example_
 
 `Resfinex rates for ADM/USDT pair:` <br />
 `Bid: 0.011488, ask: 0.011573.`
+
+## `/DISABLE`
+Disables market-making options. <br />
+You can disable options while the bot is running, and while it is stopped. Disabling an option will not stop the market-making. To stop market-making, use `/stop mm` command instead.
+
+The bot leaves all active orders as is. To cancel them, use `/clear` command.
+
+Available options—as `/enable` offers.
+
+_Format_
+
+`/disable [option]`
+
+_Example_
+
+`/disable pw`
+
+`Price watching is disabled for ADM/USDT pair. Market making is still active. To stop market making, type /stop mm.`
