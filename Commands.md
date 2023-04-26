@@ -338,3 +338,37 @@ _Example_
 `/disable pw`
 
 `Price watching is disabled for ADM/USDT pair. Market making is still active. To stop market making, type /stop mm.`
+
+## `/BUY`
+Places an order to buy tokens. <br />
+Buys tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about buy orders in the internal database with man type. See `/orders`.
+
+The `/buy` command is a “manual” buy order, and independent from market-making.
+
+Depending on the price, a placed order can go to the order book or executes immediately.
+
+_Format_
+
+`/buy [trading pair] [amount= or quote=] [price=]`
+
+If you omit a trading pair, a bot will place an order for pair from the config-file.
+
+If you have not specified a price, the bot will place an order at a market price. Same as price=market.
+
+You can set a volume in tokens (amount), or in quote-currency (quote). Note: on some exchanges, buying at market price available only with quote. Note: for `ADM/BTC`, ADM token is a base, and BTC is a quote currency.
+
+_Examples_
+
+`/buy ADM/BTC amount=200 price=0.00000224`
+
+Buy 200 ADM at 0.00000224 BTC price.
+
+`/buy ADM/BTC quote=0.01`
+
+Buy ADM for 0.01 BTC at a market price.
+
+`/buy ADM/BTC amount=200`
+
+Buy 200 ADM at a market price.
+
+`Order placed to buy 200.00 ADM at Market Price on ADM/BTC market. Order Id: 1jnuw2drCgx2ph0NASIw.`
