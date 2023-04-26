@@ -9,7 +9,11 @@
 
 Ladder orders are intended to realize trading grid strategy, where the bot places many orders to buy and sell tokens with prices starting from the spread:
 
+<img width="609" alt="Screenshot 2023-04-26 at 10 00 42 PM" src="https://user-images.githubusercontent.com/50330577/234663425-eb107e67-eaf9-4ae1-ad19-65513353a4c7.png">
+
 When closest to spread ladder order is filled, a bot adds the same order to the opposite side. For example, if someone takes 0.105 100 ladder sell-order:
+
+<img width="488" alt="Screenshot 2023-04-26 at 10 00 12 PM" src="https://user-images.githubusercontent.com/50330577/234663328-074066ed-b42a-4f43-b7d5-21f240406df6.png">
 
 `filledSellOrderPrices = {}`
 
@@ -71,6 +75,7 @@ To close open ld orders, admin runs `/clear cl` command
 
 Current order book:
 
+<img width="278" alt="Screenshot 2023-04-26 at 9 59 14 PM" src="https://user-images.githubusercontent.com/50330577/234663126-ae89aea3-2bc5-4ab7-b07b-f8187f64ea14.png">
 
 Command: `/enable ladder 100 USDT 6 1%`
 
@@ -92,6 +97,8 @@ Bot steps:
 - Place the 6th ask as `0.100 + 1% = 0.101`, amount `~101 USDT`
 
 Result order book:
+
+<img width="551" alt="Screenshot 2023-04-26 at 9 58 04 PM" src="https://user-images.githubusercontent.com/50330577/234662831-f1b3d846-1cf8-42ae-8dbb-e9644f708f42.png">
 
 ## Managing orders ld orders
 
