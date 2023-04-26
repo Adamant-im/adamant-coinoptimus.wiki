@@ -402,3 +402,155 @@ Sell 200 ADM at 0.00000224 BTC price.
 Sell 200 ADM at a market price.
 
 `Order placed to sell 200.0000 ADM at Market Price on ADM/BTC market. Order Id: 11368932445.`
+
+## `/MAKE`
+Changes the parameter of a trading pair. <br />
+The `/make price` command places a buy or sell order in such a way as to change the token price.
+
+When placing an order, the bot saves it in the internal storage with the type man. See `/orders`.
+
+The `/make price` places an order “manually” and does not depend on the market-making. I do not recommend using this command with active market-making with enabled price watching—instead, correct price watching with the `/enable` pw command.
+
+The command makes the price on the pair trading pair on the exchange of the configuration file.
+
+Before executing the command, the bot will show the current information on the token price and ask for confirmation. If you agree, send the `/y` command.
+
+_Format_
+
+`/make price [price]`
+
+_Example_
+
+`/make price 0.0119`
+
+`Are you sure to make ADM/USDT price of 0.0119 USDT? I am going to sell 699.545004 ADM for 8.53103883 USDT.`
+
+`Warning: Price watcher is enabled for ADM/USDT from 0.00600000 to 0.01550000 USDT.`
+
+`Confirm with /y command or ignore.`
+
+`Global market rates for ADM:`
+`ADM/USD: 0.01086942, ADM/RUB: 0.80268438, ADM/EUR: 0.00887441, ADM/CNY: 0.07080874, ADM/JPY: 1.12042521, ADM/BTC: 3.8e-7, ADM/ETH: 0.00001485.`
+
+`Atomars rates for ADM/USDT pair:`<br/>
+`Bid: 0.01227720, ask: 0.01238879.`
+
+## `/CLEAR`
+Cancel active orders on a trading pair.
+The list of active orders available with `/orders` command.
+
+`/clear` command cancels orders on the exchange you set in the exchange field of the config.
+
+_Format_
+
+`/clear [trade pair] [type or all] [force]`
+
+If you omit a trading pair, a bot will cancel orders on pair from the config-file.
+
+See types of orders with `/orders`. If instead specify all, the bot will request all active orders on a trading pair from exchange, and cancel them. Since the exchange API may have a limit on the number of requests, use the parameter force to make several iterations.
+
+_Example_
+
+`/clear adm/usdt all`
+
+`Closed 64 of 64 orders on Atomars for ADM/USDT.`
+
+## `/Y`
+Confirms a command execution. <br />
+If there is a command in the bot's memory that requested confirmation, `/y` will execute it. For example, see `/make price`.
+
+_Format_
+
+`/y`
+
+_Example_
+
+`/y`
+
+`Making ADM/USDT price of 0.0119 USDT: Successfully placed an order to sell 703.989338 ADM for 8.58523804 USDT.`
+
+`Atomars rates for ADM/USDT pair:`<br/>
+`Before action — bid: 0.01227720, ask: 0.01238879.`<br/>
+`After action — bid: 0.01171761, ask: 0.01190000.`
+
+## `/DEPOSIT`
+Shows a deposit address for a coin.<br/>
+An exchange provides a deposit address. Some exchanges don’t create deposit addresses by API, you need to use website instead.
+
+You can get current asset balances with `/balances` command.
+
+The command provides deposit addresses on the exchange you set in the exchange field of the config.
+
+_Format_
+
+`/deposit [coin]`
+
+_Example_
+
+`/deposit adm`
+
+`The deposit address for ADM: U9697541665761260814.`
+
+## `/PARAMS`
+Shows current market-making parameters. <br />
+The command shows parameters for the exchange you’ve specified in the exchange field of config-file. The bot stores parameters for every exchange in a separate file `/trade/tradeParams_{exchange}.js`.
+
+I don’t recommend to change parameters in the file directly. If you are going to do this, stop the bot application first.
+
+_Format_
+
+`/params`
+
+_Example_
+
+`/params`
+
+`I am set to work with ADM/USDT pair on Resfinex. Current trading settings:`
+
+`{` <br />
+`"mm_buyPercent": 0.65,` <br />
+`"mm_minInterval": 3000,` <br />
+`"mm_maxInterval": 210000,` <br />
+`"mm_isActive": true,` <br />
+`"mm_minAmount": 1,` <br />
+`"mm_maxAmount": 250,` <br />
+`"mm_isOrderBookActive": true,` <br />
+`"mm_orderBookHeight": 19,` <br />
+`"mm_orderBookOrdersCount": 20,` <br />
+`"mm_Policy": "optimal",` <br />
+`"mm_isLiquidityActive": true,` <br />
+`"mm_liquiditySellAmount": 200,` <br />
+`"mm_liquidityBuyQuoteAmount": 2,` <br />
+`"mm_liquiditySpreadPercent": 1.5,` <br />
+`"mm_liquidityTrend": "middle",` <br />
+`"mm_isPriceWatcherActive": false,` <br />
+`"mm_priceWatcherLowPrice": 0.0045,` <br />
+`"mm_priceWatcherMidPrice": 1,` <br />
+`"mm_priceWatcherHighPrice": 0.0145,` <br />
+`"mm_priceWatcherDeviationPercent": 2,` <br />
+`"mm_priceWatcherSource": "const",` <br />
+`"mm_priceWatcherAction": "fill"` <br />
+`}` <br />
+
+## `/VERSION`
+Shows the bot's application version. <br />
+Shows the bot’s software version from the `package.json` file.
+
+Check the actual version regularly on [Github](https://github.com/Adamant-im/adamant-tradebot).
+
+_Format_
+
+`/version`
+
+_Example_
+
+`/version`
+
+`I am running on adamant-tradebot software version 2.10.7. Revise code on ADAMANT's GitHub.`
+
+## `/HELP`
+Shows help on the bot. <br />
+
+_Format_
+
+`/help`
