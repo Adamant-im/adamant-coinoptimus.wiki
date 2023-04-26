@@ -97,3 +97,27 @@ _Example_
 `24h: 742 orders with 68 277.88 ADM and 685.511816 USDT,`  <br />
 `30d: 18018 orders with 2 012 408.19 ADM and 20 670.789837 USDT,`  <br />
 `all time: 139591 orders with 96 741 870.44 ADM and 995 097.123482 USDT.`
+
+## `/RATES`
+Shows market price for a coin <br />
+The bot gets rates from infoService and from an exchange. Rates from an exchange also includes bid, ask and spread.
+
+InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates form MOEX, Coinmarketcap, CryptoCompare and Coingecko. Default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the infoservice field of the config file, or [ask us](https://marketmaking.app/contact/) to add it to a default one.
+
+`/rates` command uses exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
+
+_Format_
+
+`/rates [coin or pair]`
+
+If you pass a pair, the bot shows rates from an exchange also.
+
+_Example_
+
+`/rates adm/usdt`
+
+`Global market rates for ADM:` <br />
+`ADM/USD: 0.01162218, ADM/RUB: 0.86203452, ADM/EUR: 0.00952751, ADM/CNY: 0.07569276, ADM/JPY: 1.18330227, ADM/BTC: 4.6e-7, ADM/ETH: 0.00001853.`
+
+`Bit-Z rates for ADM/USDT pair:`<br />
+`Bid: 0.0102, ask: 0.0110, spread: 0.0008 USDT (7.27%).`
