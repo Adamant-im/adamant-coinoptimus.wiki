@@ -218,3 +218,21 @@ _Example_
 `/interval 3-210 sec`
 
 Set to make market in intervals from 3 to 210 sec for `ADM/USDT` pair.
+
+## `/BUYPERCENT`
+Sets a percent of buy and sell market-making orders.<br />
+By increasing this value, you will increase the number of token purchases and decrease the number of sales.
+
+For ob-orders, a higher value means more of sell-orders in the order book, and a less of buy-orders. See `/enable` ob.
+
+The command sets value for exchange and pair of the config.
+
+_Format_
+
+`/buyPercent [percent]`
+
+_Example_
+
+`/buyPercent 65`
+
+Set to make market with 65% of buy orders for `ADM/USDT` pair. Order book building is set to 35% of buy orders.
