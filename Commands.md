@@ -121,3 +121,24 @@ _Example_
 
 `Bit-Z rates for ADM/USDT pair:`<br />
 `Bid: 0.0102, ask: 0.0110, spread: 0.0008 USDT (7.27%).`
+
+## `/CALC`
+Calculates value of one coin in another. <br />
+Uses market data from InfoService and from exchange.
+
+InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates form MOEX, Coinmarketcap, CryptoCompare and Coingecko. Default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the infoservice field of the config file, or [ask us](https://marketmaking.app/contact/) to add it to a default one.
+
+The command uses an exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
+
+_Format_
+
+`/calc [amount] [coin-1] in [coin-2]`
+
+_Example_
+
+`/calc 2.05 BTC in USDT`
+
+`Global market value of 2.05 BTC equals 55 241.17488547 USDT.`
+
+`Resfinex value of 2.05 BTC:` <br />
+`Bid: 55 403.62800000 USDT, ask: 55 434.05000000 USDT.`
