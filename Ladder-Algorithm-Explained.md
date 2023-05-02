@@ -25,7 +25,7 @@ Ladder orders offers:
 
 You can see the algorithm [here](https://github.com/Adamant-im/adamant-coinoptimus/blob/master/modules/commandTxs.js)
 
-`Example`
+_Example_
 
 Current order book:
 
