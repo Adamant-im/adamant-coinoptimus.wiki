@@ -1,10 +1,15 @@
+#### Terminology
+
+1. `Passphrase` is essentially a password, or to be more specific, a phrase which consists 12 words and gives you access to your ADAMANT account
+2. `admin_accounts` is a field in bot's config. Definition from the config itself: _ADAMANT accounts to accept commands from. Commands from other accounts will not be executed._ In other words, you gotta have 2 separate ADAMANT accounts, one of which you will use as admin account and send the commands from it, the other one you will leave to the bot and provide it's `passphrase` in config.
+
 ## Set up
 
-1. Follow README.md to install the bot;
+1. Follow [README.md](https://github.com/Adamant-im/adamant-coinoptimus/blob/master/README.md) to install the bot;
 2. Fill the config.
     1. Set bot’s `passPhrase` — create a separate ADAMANT account for it
     2. `admin_accounts` — add your own ADAMANT account from which you’ll send commands to bot
-    3. Set `exchange` to P2PB2B or Azbit (soon we will add Binance), `pair`, and `apikey`/`apisecret`.
+    3. Set `exchange` to cryptocurrency exchange you have chosen, `pair`, and `apikey`/`apisecret`.
 
 ## Basics
 
@@ -25,19 +30,7 @@ You are all set!
 
 ## Start trading
 
-To start trading with Ladder/ Grid strategy, use:
-`/start ld {AMOUNT} {COIN} {COUNT} {STEP%} [mid {MIDPRICE} COIN2]` <br/>
-- `AMOUNT` — order value in `COIN`. `Amount` will be with random factor 2%. It’s a float number with precision depending on exchange. `AMOUNT` can be in `COIN1` or `COIN2`
-- `COUNT` — number of orders each side, buy and sell
-- `STEP%` — how much consequent orders will differ by price
-- `Price` is a float number with precision depending on exchange
-- `[mid {MIDPRICE} COIN2]` — optional middle price setting. If not set, midprice will be `(hb + la) / 2`
-
-The command asks for a confirmation before run.
-
-_Example_
-
-`/start ld 10 USDT 5 2%`
+To start trading with Ladder/ Grid strategy, [see this page](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Ladder-Algorithm-Explained#enable--disable-ladder-module).
 
 ## Stopping
 
