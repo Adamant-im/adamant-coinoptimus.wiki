@@ -56,6 +56,8 @@ See your bot’s settings with `/params` command.
 ## Notifications
 
 The bot sends notifications on warnings and errors, which you’ll probably want to handle. For example, balance is not enough.
+To add notifications, you need to specify this in the config. With control + F (cmd + F on MacOS) search for "adamant_notify" field. Then:
+1. 
 
 ## More info
 
