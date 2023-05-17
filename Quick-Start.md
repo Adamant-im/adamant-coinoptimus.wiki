@@ -59,6 +59,8 @@ To add notifications, you need to specify this in the config.
 
 `"adamant_notify": ["U4831643402757107438"],`
 
+You're done. Now you will get notifications for warnings and errors.
+
 ## More info
 
 At any time you can request `/stats`, `/orders`, `/deposit`, `/rates`, `/calc` and `/pair` from the bot.
