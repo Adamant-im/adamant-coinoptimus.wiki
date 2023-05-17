@@ -13,7 +13,7 @@
 
 ## Basics
 
-1. First make sure everything is alright with the installation;
+1. Make sure everything is alright with the installation. Double-check the config comparing it to example in [Installation troubleshooting](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Installation-troubleshooting);
 2. Start a chat with the bot. The bot will ignore contacts from accounts not in `admin_accounts`;
 3. Rename the bot. You can name it like `Test CoinOptimus [Pair@Exchange]` for your convenience. [Info about chats](https://medium.com/adamant-im/how-to-start-with-a-blockchain-messenger-54d1eb9704e6) in ADAMANT Messenger helps on this;
 4. Send `/balances` command to it (note: all the commands start with slash /), and you should get a reply:
@@ -48,10 +48,6 @@ The bot will place an order to buy VCN for 7 USDT at 0.0059 price.
 
 `/buy VCN/USDT amount=2000 price=0.0059`
 The bot will place an order to buy 2000 VCN at 0.0059 price.
-
-## Current parameters
-
-See your bot’s settings with `/params` command.
 
 ## Notifications
 
