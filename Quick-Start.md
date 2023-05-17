@@ -52,8 +52,12 @@ The bot will place an order to buy 2000 VCN at 0.0059 price.
 ## Notifications
 
 The bot sends notifications on warnings and errors, which you’ll probably want to handle. For example, balance is not enough.
-To add notifications, you need to specify this in the config. With control + F (cmd + F on MacOS) search for "adamant_notify" field. Then:
-1. 
+To add notifications, you need to specify this in the config.
+1. Find and copy your ADAMANT address: open ADAMANT Messenger - navigate to "account" section - click on "share" icon and select "copy address".
+2. Open your config. Then, with control + F (cmd + F on MacOS) search for "adamant_notify" field.
+3. Paste your ADAMANT address. It should look like this:
+
+`"adamant_notify": ["U4831643402757107438"],`
 
 ## More info
 
