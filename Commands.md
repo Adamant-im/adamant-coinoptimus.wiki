@@ -41,7 +41,7 @@ Order types:
 - Tradebot—trading for profit orders. Not working, use Zenbot instead.
 - Liquidity—support for liquidity and spread. See `/enable liq`.
 - Price watching—orders to control token price. See `/enable pw`.
-- Manual orders—orders you’ve placed with `/buy`, `/sell`, `/fill`, `/make price` commands.
+- Manual orders—orders you’ve placed with `/buy`, `/sell`, commands.
 - Total—total orders in the bot’s storage.
 The bot will show Unknown orders additionally — orders, which are not in the bot’s storage. You may have placed these orders on the exchange website. But if the number of Unknown orders constantly increases, they appear due to API errors. This will freeze balances and the bot will
 stop placing orders. To prevent API errors from interrupting, configure the `clearAllOrdersInterval` parameter in the config file.
@@ -144,14 +144,13 @@ _Example_
 `Bid: 55 403.62800000 USDT, ask: 55 434.05000000 USDT.`
 
 ## `/START`
-Starts the market-making. <br />
-Before you start the market-making, set trading intervals with `/interval` and amounts with `/amount` commands. See current parameters with `/params` command.
+Starts the bot. <br />
 
 On start, the bot will tell you which options are enabled, and which are not. You can enable and disable them with `/enable` and `/disable` commands.
 
 Possible market-making strategies:
 
-- Spread—trade in spread only. The bot places orders at prices between bid and ask, and fits them by itself. If a spread is below minimal, it notifies you, and stops market making until spread appers again. Using this strategy means lower risk of assets loss. A percent of buy-type orders set with `/buyPercent`.
+- Spread—trade in spread only. The bot places orders at prices between bid and ask, and fits them by itself. If a spread is below minimal, it notifies you, and stops market making until spread appers again. Using this strategy means lower risk of assets loss. 
 - Orderbook—trade from the order book only. The bot buys and sells from the order book. Trading looks realistic, but risk of assets loss is higher. If liquidity is enabled with `/enable` liq, the bot can trade with itself, reducing the risks. I don’t recommend using this strategy if liquidity is disabled—the bot will buy high, sell low, enhance spread and loose assets.
 - Optimal—default strategy. If liquidity is set, the bot will trade both in spread and from the order books. If liquidity is disabled, the bot uses Spread strategy.
 The command starts market-making for exchange and pair of the config. It is necessary to set up API keys as well.
@@ -187,7 +186,7 @@ You can enable options while the bot is running, and while it is stopped. Option
 
 Available options:
 
-- ob — dynamic order book building. The bot places and cancels orders in the order books, simulating real traders activity. Set order amounts with `/amount` and percent of orders to sell and to buy with `/buyPercent` commands.
+- ob — dynamic order book building. The bot places and cancels orders in the order books, simulating real traders activity.
 - liq — maintain spread and liquidity. The bot will place orders in the order books to maintain a spread with volume you need. Note: if you’ll place much to buy, someone can sell tokens to your bot. The bot will re-supply liquidity while it has enough balance.
 - pw — control the token’s price in the low-high range. The bot will avoid buying high and selling low. It will check a price for orders of types mm, liq, ob. See `/orders`. If a price moves out of the range, the bot will set a price back if balances are enough—the bot will buy or sell tokens. The price range can be set in any currency, then the bot will convert it into the currency of the trading pair. The bot knows how to control arbitrage—and by launching bots on all token’s trading pairs, they will maintain the same price on all exchanges.
 
@@ -199,7 +198,7 @@ ob:
 
 `/enable ob [amount of orders]`
 
-If you omit the amount of orders, the bot will use a previous value. The initial value depends on exchange. See `mm_orderBookOrdersCount` parameter in the reply to `/params` command.
+If you omit the amount of orders, the bot will use a previous value. The initial value depends on exchange.
 
 _Example_
 
@@ -369,7 +368,7 @@ _Example_
 
 ## `/Y`
 Confirms a command execution. <br />
-If there is a command in the bot's memory that requested confirmation, `/y` will execute it. For example, see `/make price`.
+If there is a command in the bot's memory that requested confirmation, `/y` will execute it.
 
 _Format_
 
