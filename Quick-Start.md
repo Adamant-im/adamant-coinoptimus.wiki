@@ -63,4 +63,4 @@ You're done. Now you will get notifications for warnings and errors.
 
 ## More info
 
-At any time you can request `/stats`, `/orders`, `/deposit`, `/rates`, `/calc` and `/pair` from the bot.
+See [Commands](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Commands)
