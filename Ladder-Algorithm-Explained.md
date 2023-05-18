@@ -23,7 +23,7 @@ Ladder orders offers:
 
 ## Work algorithm
 
-You can see the algorithm [here](https://github.com/Adamant-im/adamant-coinoptimus/blob/master/modules/commandTxs.js)
+You can see the algorithm [here](https://github.com/Adamant-im/adamant-coinoptimus/blob/master/trade/co_ladder.js)
 
 _Example_
 
