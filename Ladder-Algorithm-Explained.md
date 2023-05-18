@@ -71,7 +71,7 @@ Result order book:
         - Also on bot restart
     - If there is not enough balance to place ld-order, a bot notifies, set them in ‘Not placed’ state and try to place it again on next check
 - A bot replaces fully filled orders according to ladder/grid strategy
-    - Ld-order can be filled not only by a third party, but by a bot itself—for example by MM with ‘orderbook’ strategy, or by the `/make price` command. It doesn’t influence strategy.
+    - Ld-order can be filled not only by a third party, but by a bot itself — for example, by MM with ‘orderbook’ strategy.
 - `/clear all` and `/clear ld` commands closes all open ld-orders
     - Set them in Cancelled state
     - If ladder module is active, it will restore ld-orders on next check
