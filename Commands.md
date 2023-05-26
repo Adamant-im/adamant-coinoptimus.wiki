@@ -16,7 +16,7 @@ _Example_
 
 `/balances`
 
-Resfinex balances: <br />
+Azbit balances: <br />
 `9 201.27923727 ADM (3 700.36923727 available & 5 500.91 frozen)` <br />
 `0.05603766 RES` <br />
 `97.02754082 USDT (63.22883482 available & 33.798706 frozen)` <br />
@@ -36,15 +36,8 @@ Next `/orders` requests will also show changes relative to previous data. <br />
 
 Order types:
 
-- Market making—orders placed by market-making module. Amount is close to 0 usually, because they fit each other.
-- Dynamic order book—orders placed in the order book. See `/enable ob`.
-- Tradebot—trading for profit orders. Not working, use Zenbot instead.
-- Liquidity—support for liquidity and spread. See `/enable liq`.
-- Price watching—orders to control token price. See `/enable pw`.
 - Manual orders—orders you’ve placed with `/buy`, `/sell`, commands.
 - Total—total orders in the bot’s storage.
-The bot will show Unknown orders additionally — orders, which are not in the bot’s storage. You may have placed these orders on the exchange website. But if the number of Unknown orders constantly increases, they appear due to API errors. This will freeze balances and the bot will
-stop placing orders. To prevent API errors from interrupting, configure the `clearAllOrdersInterval` parameter in the config file.
 
 The command uses the exchange you set in the exchange field of the config. It is necessary to set up API keys as well.
 
@@ -58,23 +51,16 @@ _Example_
 
 `/orders adm/usdt`
 
-Atomars open orders for `ADM/USDT` pair: 61 (−27).
+Azbit open orders for `ADM/USDT` pair: 61 (−27).
 
 Orders in my database: <br />
-`Market making: 0,` <br />
-`Dynamic order book: 6 (+1),` <br />
-`Tradebot: 0,` <br />
-`Liquidity: 7 (+1),` <br />
-`Price watching: 0,` <br />
 `Manual orders: 48,` <br />
-`Total — 61 (+2).`
-
-`Orders which are not in my database (Unknown orders): 0 (−29).`
+`Total — 48 (+2).`
 
 
 ## `/STATS`
 Shows stats on a trading pair. <br />
-Information includes general trading statistics for a day, and market-making stats for a day, a month, and for all the time.
+Information includes general trading statistics for a day, and trading stats for a day, a month, and for all the time.
 
 `/stats` command uses the exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
 
@@ -88,15 +74,10 @@ _Example_
 
 `/stats adm/usdt`
 
-`Resfinex 24h stats for ADM/USDT pair:` <br />
+`Azbit 24h stats for ADM/USDT pair:` <br />
 `Vol: 68 956.18 ADM & 690.848578 USDT.` <br />
 `Low: 0.009470, high: 0.010455, delta: 0.000985 USDT (9.89%).` <br />
 `Bid: 0.009557, ask: 0.009584, spread: 0.000027 USDT (0.28%).`
-
-`Market making stats for ADM/USDT pair:` <br />
-`24h: 742 orders with 68 277.88 ADM and 685.511816 USDT,`  <br />
-`30d: 18018 orders with 2 012 408.19 ADM and 20 670.789837 USDT,`  <br />
-`all time: 139591 orders with 96 741 870.44 ADM and 995 097.123482 USDT.`
 
 ## `/RATES`
 Shows market price for a coin <br />
@@ -117,9 +98,10 @@ _Example_
 `/rates adm/usdt`
 
 `Global market rates for ADM:` <br />
-`ADM/USD: 0.01162218, ADM/RUB: 0.86203452, ADM/EUR: 0.00952751, ADM/CNY: 0.07569276, ADM/JPY: 1.18330227, ADM/BTC: 4.6e-7, ADM/ETH: 0.00001853.`
+`Global market rates for ADM:
+ADM/USD: 0.0156418, ADM/RUB: 1.25269588, ADM/EUR: 0.01451474, ADM/CNY: 0.11059526, ADM/JPY: 2.19027618, ADM/BTC: 5.8e-7, ADM/ETH: 0.00000868, ADM/KRW: 20.77407342.`
 
-`Bit-Z rates for ADM/USDT pair:`<br />
+`Azbit rates for ADM/USDT pair:`<br />
 `Bid: 0.0102, ask: 0.0110, spread: 0.0008 USDT (7.27%).`
 
 ## `/CALC`
@@ -140,153 +122,47 @@ _Example_
 
 `Global market value of 2.05 BTC equals 55 241.17488547 USDT.`
 
-`Resfinex value of 2.05 BTC:` <br />
+`Azbit value of 2.05 BTC:` <br />
 `Bid: 55 403.62800000 USDT, ask: 55 434.05000000 USDT.`
 
 ## `/START`
 Starts the bot. <br />
 
-On start, the bot will tell you which options are enabled, and which are not. You can enable and disable them with `/enable` and `/disable` commands.
+Possible trading strategies:
 
-Possible market-making strategies:
-
-- Spread—trade in spread only. The bot places orders at prices between bid and ask, and fits them by itself. If a spread is below minimal, it notifies you, and stops market making until spread appers again. Using this strategy means lower risk of assets loss. 
-- Orderbook—trade from the order book only. The bot buys and sells from the order book. Trading looks realistic, but risk of assets loss is higher. If liquidity is enabled with `/enable` liq, the bot can trade with itself, reducing the risks. I don’t recommend using this strategy if liquidity is disabled—the bot will buy high, sell low, enhance spread and loose assets.
-- Optimal—default strategy. If liquidity is set, the bot will trade both in spread and from the order books. If liquidity is disabled, the bot uses Spread strategy.
-The command starts market-making for exchange and pair of the config. It is necessary to set up API keys as well.
+- Ladder / Grid strategy. Bot places many orders to buy and sell tokens with prices starting from the spread. When closest to spread order is filled, a bot adds the same order to the opposite side, following the rule "buy lower than you sell, and sell higher than you buy". It works best on volatile market.
 
 _Format_
 
-`/start mm [strategy]`
+`/start [strategy]`
 
-If you omit a strategy, the bot chooses Optimal.
+__Example__
 
-`/start mm optimal`
-
-Starting market making & order book building & liquidity and spread maintenance with optimal policy for `ADM/USDT` pair. Price watching is disabled—type `/enable` pw to enable.
-
-## `/STOP`
-Stops (pauses) market-making.
-
-The bot leaves all active orders as is. To cancel them, use `/clear` command.
-
-_Format_
-
-`/stop mm`
-
-_Example_
-
-`/stop mm`
-
-Market making, order book building, liquidity and spread maintenance, price watching for `ADM/USDT` pair are disabled now.
-
-## `/ENABLE`
-Enables market-making options. <br />
-You can enable options while the bot is running, and while it is stopped. Options mean only if market-making is running with `/start mm` command. If market-making isn’t running, options will be paused also.
-
-Available options:
-
-- ob — dynamic order book building. The bot places and cancels orders in the order books, simulating real traders activity.
-- liq — maintain spread and liquidity. The bot will place orders in the order books to maintain a spread with volume you need. Note: if you’ll place much to buy, someone can sell tokens to your bot. The bot will re-supply liquidity while it has enough balance.
-- pw — control the token’s price in the low-high range. The bot will avoid buying high and selling low. It will check a price for orders of types mm, liq, ob. See `/orders`. If a price moves out of the range, the bot will set a price back if balances are enough—the bot will buy or sell tokens. The price range can be set in any currency, then the bot will convert it into the currency of the trading pair. The bot knows how to control arbitrage—and by launching bots on all token’s trading pairs, they will maintain the same price on all exchanges.
-
-_Format_
-
-`/enable [option] [parameters]`
-
-ob:
-
-`/enable ob [amount of orders]`
-
-If you omit the amount of orders, the bot will use a previous value. The initial value depends on exchange.
-
-_Example_
-
-`/enable ob 20`
-
-Order book building is enabled for `ADM/USDT` pair with 20 maximum number of orders.
-
-liq:
-
-`/enable liq [spread%] [amount-1] [coin-1] [amount-2] [coin-2] [trend]`
-
-Possible trend values are uptrend, downtrend, middle (default). Trend means where to place liquidity orders relative to current bid-sell. In case of uptrend, the token price will tend to grow, but at the same time the bot will spend more quote-coins, that is, purchase your tokens.
-
-_Example_
-
-`/enable liq 1.5% 200 ADM 2 USDT middle`
-
-Liquidity and spread maintenance is enabled for `ADM/USDT` pair with 200 ADM asks (sell) and 2 USDT bids (buy) within 1.5% spread & middle trend.
-
-pw:
-
-`/enable pw [low-high] [coin]`
-
-`/enable pw [price] [coin] [deviation%]`
-
-You can set a range from low to high, or set a price with a deviation in percent.
-
-`/enable pw [trading pair]@[exchange] [deviation%] [policy]`
-
-If you trade a token on several trading pairs or exchanges, I recommend setting the leading trading pair in a numerical range, and targeting the rest to the leading trading pair. When a bot receives a price range from another trading pair, it will use direct bid and ask under the strict policy, or guess the real prices under the smart policy.
-
-For example, with such an order book strict gives the 0.0122–0.0128 range, and smart gives the 0.0114–0.0133 range:
-
-![image](https://user-images.githubusercontent.com/50330577/234618527-8e9b5ca2-8e08-4128-95b2-c89df30bac2d.png)
+`/start ld 100 USDT 10 2%`
 
 The bot will show current price information and ask for a confirmation. If you agree, confirm with `/y` command.
 
-Example
+Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% step, starting from the middle of 0.000154 USDT on ADM/USDT pair.
 
-`/enable pw 0.0045-0.0145 USDT`
-
-`/enable pw 0.0095 USDT 47%`
-
-`Are you sure to enable Price watching for ADM/USDT pair from 0.005035 to 0.013965 USDT (global rate)—47.00% price deviation?`<br/>
-`Confirm with /y command or ignore.`
-
-`Global market rates for ADM:` <br/>
-`ADM/USD: 0.01162428, ADM/RUB: 0.86012116, ADM/EUR: 0.00948753, ADM/CNY: 0.07504373, ADM/JPY: 1.20059821, ADM/BTC: 3.7e-7, ADM/ETH: 0.00001135.`
-
-`Resfinex rates for ADM/USDT pair:`<br/>
-`Bid: 0.011570, ask: 0.011708.`
-
-_Example_
-
-`/enable pw ADM/USDT@Bit-Z 0.5% smart`
-
-`Are you sure to enable Price watching for ADM/USDT pair based on ADM/USDT@Bit-Z with smart policy and 0.50% deviation?`<br/> 
-`Confirm with /y command or ignore.`
-
-`Global market rates for ADM:` <br />
-`ADM/USD: 0.01154775, ADM/RUB: 0.85445844, ADM/EUR: 0.00942507, ADM/CNY: 0.07454966, ADM/JPY: 1.19269391, ADM/BTC: 3.6e-7, ADM/ETH: 0.00001112.`
-
-`Resfinex rates for ADM/USDT pair:` <br />
-`Bid: 0.011488, ask: 0.011573.`
-
-## `/DISABLE`
-Disables market-making options. <br />
-You can disable options while the bot is running, and while it is stopped. Disabling an option will not stop the market-making. To stop market-making, use `/stop mm` command instead.
-
-The bot leaves all active orders as is. To cancel them, use `/clear` command.
-
-Available options—as `/enable` offers.
+## `/STOP`
+Stops (pauses) trading.
 
 _Format_
 
-`/disable [option]`
+`/stop`
 
 _Example_
 
-`/disable pw`
+`/stop`
 
-`Price watching is disabled for ADM/USDT pair. Market making is still active. To stop market making, type /stop mm.`
+Trading on ADM/USDT pair stopped.
 
 ## `/BUY`
 Places an order to buy tokens. <br />
 Buys tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about buy orders in the internal database with man type. See `/orders`.
+Some exchanges don’t create orders by API, you need to use website instead.
 
-The `/buy` command is a “manual” buy order, and independent from market-making.
+The `/buy` command is a “manual” buy order, and independent from trading.
 
 Depending on the price, a placed order can go to the order book or executes immediately.
 
@@ -319,8 +195,9 @@ Buy 200 ADM at a market price.
 ## `/SELL`
 Places an order to sell tokens. <br />
 Sells tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about sell orders in the internal database with man type. See `/orders`.
+Some exchanges don’t create orders by API, you need to use website instead.
 
-The `/sell` command is a “manual” buy order, and independent from market-making.
+The `/sell` command is a “manual” buy order, and independent from trading.
 
 Depending on the price, a placed order can go to the order book or executes immediately.
 
@@ -364,7 +241,7 @@ _Example_
 
 `/clear adm/usdt all`
 
-`Closed 64 of 64 orders on Atomars for ADM/USDT.`
+`Closed 64 of 64 orders on P2PB2B for ADM/USDT.`
 
 ## `/Y`
 Confirms a command execution. <br />
@@ -378,11 +255,7 @@ _Example_
 
 `/y`
 
-`Making ADM/USDT price of 0.0119 USDT: Successfully placed an order to sell 703.989338 ADM for 8.58523804 USDT.`
-
-`Atomars rates for ADM/USDT pair:`<br/>
-`Before action — bid: 0.01227720, ask: 0.01238879.`<br/>
-`After action — bid: 0.01171761, ask: 0.01190000.`
+`Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% step, starting from the middle of 0.000154 USDT on ADM/USDT pair.`
 
 ## `/DEPOSIT`
 Shows a deposit address for a coin.<br/>
@@ -400,13 +273,14 @@ _Example_
 
 `/deposit adm`
 
-`The deposit address for ADM: U9697541665761260814.`
+`The deposit addresses for ADM on Azbit:
+350: U11800316764752172108`
 
 ## `/VERSION`
 Shows the bot's application version. <br />
 Shows the bot’s software version from the `package.json` file.
 
-Check the actual version regularly on [Github](https://github.com/Adamant-im/adamant-tradebot).
+Check the actual version regularly on [Github](https://github.com/Adamant-im/adamant-coinoptimus).
 
 _Format_
 
@@ -416,7 +290,7 @@ _Example_
 
 `/version`
 
-`I am running on adamant-tradebot software version 2.10.7. Revise code on ADAMANT's GitHub.`
+`I am running on adamant-coinoptimus software version 1.0.0. Revise code on ADAMANT's GitHub.`
 
 ## `/HELP`
 Shows help on the bot. <br />
