@@ -40,14 +40,10 @@ It will pause trading, but it will not cancel open orders. Use `/clear all` comm
 ## Manual orders
 You can place manual `/buy` and `/sell` orders. If you need to remove some type of orders, use `/clear` command.
 Try:
-`/buy VCN/USDT quote=7`
-The bot will buy VCN for 7 USDT at market price.
 
-`/buy VCN/USDT quote=7 price=0.0059`
-The bot will place an order to buy VCN for 7 USDT at 0.0059 price.
+`/buy ADM/USDT amount=200 price=0.005`
 
-`/buy VCN/USDT amount=2000 price=0.0059`
-The bot will place an order to buy 2000 VCN at 0.0059 price.
+The bot will place an order to buy 200 USD at 0.005 USDT price.
 
 ## Notifications
 
