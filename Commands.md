@@ -51,11 +51,17 @@ _Example_
 
 `/orders adm/usdt`
 
-Azbit open orders for `ADM/USDT` pair: 61 (−27).
+`Azbit open orders for ADM/USDT pair: 2 (+1).
 
-Orders in my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48 (+2).`
+Orders in my database:
+Market making: 0,
+Dynamic order book: 0,
+Liquidity: 0,
+Price watcher: 0,
+Manual: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells,
+All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.
+
+Orders which are not in my database (Unknown orders): 0.`
 
 
 ## `/STATS`
@@ -160,7 +166,7 @@ Trading on ADM/USDT pair stopped.
 ## `/BUY`
 Places an order to buy tokens. <br />
 Buys tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about buy orders in the internal database with man type. See `/orders`.
-Some exchanges don’t create orders by API, you need to use website instead.
+Some exchanges don’t create market orders by API, you need to use website instead.
 
 The `/buy` command is a “manual” buy order, and independent from trading.
 
@@ -178,24 +184,18 @@ You can set a volume in tokens (amount), or in quote-currency (quote). Note: on 
 
 _Examples_
 
-`/buy ADM/BTC amount=200 price=0.00000224`
+`/buy ADM/USDT amount=200 price=0.005`
 
-Buy 200 ADM at 0.00000224 BTC price.
+Order placed to buy 200 ADM at 0.005 USDT. Order Id: 07aa2246-1508-411c-a29b-8b59bdf9dbbc.
 
-`/buy ADM/BTC quote=0.01`
+`/buy ADM/USDT quote=0.01 price=0.005`
 
-Buy ADM for 0.01 BTC at a market price.
-
-`/buy ADM/BTC amount=200`
-
-Buy 200 ADM at a market price.
-
-`Order placed to buy 200.00 ADM at Market Price on ADM/BTC market. Order Id: 1jnuw2drCgx2ph0NASIw.`
+Order placed to buy 2 ADM at 0.005 USDT. Order Id: f5300923-67ed-4ce0-82d7-0ce8ed143e52.
 
 ## `/SELL`
 Places an order to sell tokens. <br />
 Sells tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about sell orders in the internal database with man type. See `/orders`.
-Some exchanges don’t create orders by API, you need to use website instead.
+Some exchanges don’t create market orders by API, you need to use website instead.
 
 The `/sell` command is a “manual” buy order, and independent from trading.
 
@@ -213,15 +213,9 @@ You can set a volume in tokens (amount), or in quote-currency (quote). Note: on 
 
 _Examples_
 
-`/sell ADM/BTC amount=200 price=0.00000224`
+`/sell ADM/USDT amount=400 price=5`
 
-Sell 200 ADM at 0.00000224 BTC price.
-
-`/sell ADM/BTC amount=200`
-
-Sell 200 ADM at a market price.
-
-`Order placed to sell 200.0000 ADM at Market Price on ADM/BTC market. Order Id: 11368932445.`
+Order placed to sell 400 ADM at 5 USDT. Order Id: 8e3258c8-564c-4c98-968a-91300ebb1762.
 
 ## `/CLEAR`
 Cancel active orders on a trading pair.
@@ -241,7 +235,7 @@ _Example_
 
 `/clear adm/usdt all`
 
-`Closed 64 of 64 orders on P2PB2B for ADM/USDT.`
+`Successfully closed 2 of 2 orders: 2 of 2 locally stored, and 0 of 0 received from exchange.`
 
 ## `/Y`
 Confirms a command execution. <br />
