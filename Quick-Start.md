@@ -16,7 +16,7 @@
 1. Make sure everything is alright with the installation. Double-check the config comparing it to example in [Installation troubleshooting](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Installation-troubleshooting);
 2. Start a chat with the bot. The bot will ignore contacts from accounts not in `admin_accounts`;
 3. Rename the bot. You can name it like `Test CoinOptimus [Pair@Exchange]` for your convenience. [Info about chats](https://medium.com/adamant-im/how-to-start-with-a-blockchain-messenger-54d1eb9704e6) in ADAMANT Messenger helps on this;
-4. Send `/balances` command to it (note: all the commands start with slash /), and you should get a reply:
+4. Send `/balances` command to it (note: all the commands start with slash /), and you should get a reply: <br />
 `P2PB2B balances:` <br/>
 `0.00972085 BTC` <br/>
 `643.40463 DOGE` <br/>
