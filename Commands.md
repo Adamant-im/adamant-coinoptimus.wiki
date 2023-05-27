@@ -51,17 +51,17 @@ _Example_
 
 `/orders adm/usdt`
 
-`Azbit open orders for ADM/USDT pair: 2 (+1).
-
-Orders in my database:
-Market making: 0,
-Dynamic order book: 0,
-Liquidity: 0,
-Price watcher: 0,
-Manual: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells,
-All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.
-
-Orders which are not in my database (Unknown orders): 0.`
+`Azbit open orders for ADM/USDT pair: 2 (+1).`
+<br />
+`Orders in my database:` <br />
+`Market making: 0,` <br />
+`Dynamic order book: 0,` <br />
+`Liquidity: 0,`
+`Price watcher: 0,` <br />
+`Manual: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells,` <br />
+`All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.` <br />
+<br />
+`Orders which are not in my database (Unknown orders): 0.`
 
 
 ## `/STATS`
@@ -104,8 +104,9 @@ _Example_
 `/rates adm/usdt`
 
 `Global market rates for ADM:` <br />
-`Global market rates for ADM:
-ADM/USD: 0.0156418, ADM/RUB: 1.25269588, ADM/EUR: 0.01451474, ADM/CNY: 0.11059526, ADM/JPY: 2.19027618, ADM/BTC: 5.8e-7, ADM/ETH: 0.00000868, ADM/KRW: 20.77407342.`
+`ADM/USD: 0.01478896, ADM/RUB: 1.18451463, ADM/EUR: 0.01377346,` <br />
+`ADM/CNY: 0.10474922, ADM/JPY: 2.07867087, ADM/BTC: 5.5e-7,` <br />
+`ADM/ETH: 0.00000812, ADM/KRW: 19.55818948.` <br />
 
 `Azbit rates for ADM/USDT pair:`<br />
 `Bid: 0.0102, ask: 0.0110, spread: 0.0008 USDT (7.27%).`
