@@ -77,13 +77,13 @@ Information includes general trading statistics for a day, and trading stats for
 
 `/stats` command uses the exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
 
-_Format_
+### Format
 
 `/stats [trading pair]`
 
 If you omit trading pair, a bot will use pair from the config-file.
 
-_Example_
+### Example
 
 ```cmd
 /stats adm/usdt
@@ -104,13 +104,13 @@ InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-i
 
 `/rates` command uses exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
 
-_Format_
+### Format
 
 `/rates [coin or pair]`
 
 If you pass a pair, the bot shows rates from an exchange also.
 
-_Example_
+### Example
 
 ```cmd
 /rates adm/usdt`
@@ -134,11 +134,11 @@ InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-i
 
 The command uses an exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
 
-_Format_
+### Format
 
 `/calc [amount] [coin-1] in [coin-2]`
 
-_Example_
+### Example
 
 ```cmd
 /calc 2.05 BTC in USDT
@@ -157,11 +157,11 @@ Possible trading strategies:
 
 - Ladder / Grid strategy. Bot places many orders to buy and sell tokens with prices starting from the spread. When closest to spread order is filled, a bot adds the same order to the opposite side, following the rule "buy lower than you sell, and sell higher than you buy". It works best on volatile market.
 
-_Format_
+### Format
 
 `/start [strategy]`
 
-_Example_
+### Example
 
 ```cmd
 /start ld 100 USDT 10 2%
@@ -175,11 +175,11 @@ Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% ste
 
 Stops (pauses) trading.
 
-_Format_
+### Format
 
 `/stop`
 
-_Example_
+### Example
 
 ```cmd
 /stop
@@ -198,7 +198,7 @@ The `/buy` command is a “manual” buy order, and independent from trading.
 
 Depending on the price, a placed order can go to the order book or executes immediately.
 
-_Format_
+### Format
 
 `/buy [trading pair] [amount= or quote=] [price=]`
 
@@ -208,7 +208,7 @@ If you have not specified a price, the bot will place an order at a market price
 
 You can set a volume in tokens (amount), or in quote-currency (quote). Note: on some exchanges, buying at market price available only with quote. Note: for `ADM/BTC`, ADM token is a base, and BTC is a quote currency.
 
-_Examples_
+### Examples
 
 ```cmd
 /buy ADM/USDT amount=200 price=0.005
@@ -231,7 +231,7 @@ The `/sell` command is a “manual” buy order, and independent from trading.
 
 Depending on the price, a placed order can go to the order book or executes immediately.
 
-_Format_
+### Format
 
 `/sell [trading pair] [amount= or quote=] [price=]`
 
@@ -241,7 +241,7 @@ If you have not specified a price, the bot will place an order at a market price
 
 You can set a volume in tokens (amount), or in quote-currency (quote). Note: on some exchanges, selling at market price available only with amount. Note: for `ADM/BTC`, ADM token is a base, and BTC is a quote currency.
 
-_Examples_
+### Examples
 
 ```cmd
 /sell ADM/USDT amount=400 price=5
@@ -256,7 +256,7 @@ The list of active orders available with `/orders` command.
 
 `/clear` command cancels orders on the exchange you set in the exchange field of the config.
 
-_Format_
+### Format
 
 `/clear [trade pair] [type or all] [force]`
 
@@ -264,7 +264,7 @@ If you omit a trading pair, a bot will cancel orders on pair from the config-fil
 
 See types of orders with `/orders`. If instead specify all, the bot will request all active orders on a trading pair from exchange, and cancel them. Since the exchange API may have a limit on the number of requests, use the parameter force to make several iterations.
 
-_Example_
+### Example
 
 ```cmd
 /clear adm/usdt all
@@ -278,11 +278,11 @@ Confirms a command execution.
 
 If there is a command in the bot's memory that requested confirmation, `/y` will execute it.
 
-_Format_
+### Format
 
 `/y`
 
-_Example_
+### Example
 
 ```cmd
 /y
@@ -300,11 +300,11 @@ You can get current asset balances with `/balances` command.
 
 The command provides deposit addresses on the exchange you set in the exchange field of the config.
 
-_Format_
+### Format
 
 `/deposit [coin]`
 
-_Example_
+### Example
 
 ```cmd
 /deposit adm
@@ -321,11 +321,11 @@ Shows the bot’s software version from the `package.json` file.
 
 Check the actual version regularly on [GitHub](https://github.com/Adamant-im/adamant-coinoptimus).
 
-_Format_
+### Format
 
 `/version`
 
-_Example_
+### Example
 
 ```cmd
 /version
@@ -337,6 +337,6 @@ I am running on adamant-coinoptimus software version 1.0.0. Revise code on ADAMA
 
 Shows help on the bot.
 
-_Format_
+### Format
 
 `/help`

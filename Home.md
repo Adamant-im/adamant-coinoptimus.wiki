@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the adamant-coinoptimus wiki! We currently have documentation on the following topics:
 
 * [Quick Start](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Quick-Start) 🏁
