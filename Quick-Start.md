@@ -1,5 +1,3 @@
-# Quick Start
-
 ## Terminology
 
 1. `Passphrase` is essentially a password, or to be more specific, a phrase which consists 12 words and gives you access to your ADAMANT account

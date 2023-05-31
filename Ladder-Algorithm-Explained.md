@@ -1,5 +1,3 @@
-# Ladder Algorithm Explained
-
 ## Abbreviations
 
 - `hb` — highest bid

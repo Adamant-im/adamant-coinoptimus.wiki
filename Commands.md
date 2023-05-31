@@ -1,5 +1,3 @@
-# Commands
-
 ## `/balances`
 
 Shows your holdings on the exchange.
