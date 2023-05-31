@@ -1,3 +1,5 @@
+# Ladder Algorithm Explained
+
 ## Abbreviations
 
 - `hb` — highest bid
@@ -9,15 +11,16 @@
 
 Ladder orders are intended to realize trading grid strategy, where the bot places many orders to buy and sell tokens with prices starting from the spread:
 
-<img width="609" alt="Screenshot 2023-04-26 at 10 00 42 PM" src="https://user-images.githubusercontent.com/50330577/234663425-eb107e67-eaf9-4ae1-ad19-65513353a4c7.png">
+![Ladder Explained Picture 1](img/ladderexplained1.png)
 
 When closest to spread ladder order is filled, a bot adds the same order to the opposite side. For example, if someone takes 0.105 100 ladder sell-order:
 
-<img width="488" alt="Screenshot 2023-04-26 at 10 00 12 PM" src="https://user-images.githubusercontent.com/50330577/234663328-074066ed-b42a-4f43-b7d5-21f240406df6.png">
+![Ladder Explained Picture 2](img/ladderexplained2.png)
 
 ## Purpose
 
 Ladder orders offers:
+
 - Make order book rich
 - Gives a profit, as a bot sells higher than is buys, or buys lower than it sells
 
@@ -25,15 +28,16 @@ Ladder orders offers:
 
 You can see the algorithm [here](https://github.com/Adamant-im/adamant-coinoptimus/blob/master/trade/co_ladder.js)
 
-_Example_
+### Example
 
 Current order book:
 
-<img width="278" alt="Screenshot 2023-04-26 at 9 59 14 PM" src="https://user-images.githubusercontent.com/50330577/234663126-ae89aea3-2bc5-4ab7-b07b-f8187f64ea14.png">
+![Ladder Explained Picture 3](img/ladderexplained3.png)
 
 Command: `/start ld 100 USDT 6 1%`
 
 Bot steps:
+
 - Calculate middle price: `(0.100 + 0.090) /2 = 0.095`
 —
 - Place the first bid as `0.095 – 1% = 0.094`, amount `~99 USDT`
@@ -52,38 +56,39 @@ Bot steps:
 
 Result order book:
 
-<img width="551" alt="Screenshot 2023-04-26 at 9 58 04 PM" src="https://user-images.githubusercontent.com/50330577/234662831-f1b3d846-1cf8-42ae-8dbb-e9644f708f42.png">
+![Ladder Explained Picture 4](img/ladderexplained4.png)
 
 - ld-orders are stored in local DB with their states:
-    - Not placed, with a reason:
-    - Unable to calculate amount
-    - Not enough balances
-    - No order id returned
-    - Open
-    - Filled
-    - Partly filled
-    - Cancelled
-    - Missed
-    - To be removed
-    - Removed
+  - Not placed, with a reason:
+  - Unable to calculate amount
+  - Not enough balances
+  - No order id returned
+  - Open
+  - Filled
+  - Partly filled
+  - Cancelled
+  - Missed
+  - To be removed
+  - Removed
 - A bot constantly checks if all of ld-orders open
-    - If not, it restores orders in Cancelled and Not placed states
-        - Also on bot restart
-    - If there is not enough balance to place ld-order, a bot notifies, set them in ‘Not placed’ state and try to place it again on next check
+  - If not, it restores orders in Cancelled and Not placed states
+    - Also on bot restart
+  - If there is not enough balance to place ld-order, a bot notifies, set them in ‘Not placed’ state and try to place it again on next check
 - A bot replaces fully filled orders according to ladder/grid strategy
-    - Ld-order can be filled not only by a third party, but by a bot itself — for example, by MM with ‘orderbook’ strategy.
+  - Ld-order can be filled not only by a third party, but by a bot itself — for example, by MM with ‘orderbook’ strategy.
 - `/clear all` and `/clear ld` commands closes all open ld-orders
-    - Set them in Cancelled state
-    - If ladder module is active, it will restore ld-orders on next check
+  - Set them in Cancelled state
+  - If ladder module is active, it will restore ld-orders on next check
 - `/stop ld` will disable the module, and reset all ladder orders state and history
-    - It will not close opened ld-order. To close them, user can run `/clear all` or `/clear ld` additionally
-    - Next `/start ld` will create a new grid of ld-orders, not connected to previous one
+  - It will not close opened ld-order. To close them, user can run `/clear all` or `/clear ld` additionally
+  - Next `/start ld` will create a new grid of ld-orders, not connected to previous one
 
 ## Enable & disable ladder module
 
 Command to enable ladder module has parameters:
 
-`/start ld {AMOUNT} {COIN} {COUNT} {STEP%} [mid {MIDPRICE} COIN2]` <br/>
+`/start ld {AMOUNT} {COIN} {COUNT} {STEP%} [mid {MIDPRICE} COIN2]`
+
 - `AMOUNT` — order value in `COIN`. `Amount` will be with random factor 2%. It’s a float number with precision depending on exchange. `AMOUNT` can be in `COIN1` or `COIN2`
 - `COUNT` — number of orders each side, buy and sell
 - `STEP%` — how much consequent orders will differ by price
@@ -92,14 +97,15 @@ Command to enable ladder module has parameters:
 
 The command asks for a confirmation before run.
 
-_Example_
+### Example
 
 `/start ld 100 USDT 30 1%`
 
 To disable ladder module:
+
 - `/stop ld`
+
 This command stops the module, but keeps ld-type orders open
 To close open ld orders, admin runs `/clear cl` command
 
 These features will work on all supported exchanges.
-

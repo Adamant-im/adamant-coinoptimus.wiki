@@ -1,38 +1,44 @@
-So far we have a list of the following commands:
+# Commands
 
-## `/BALANCES`
-Shows your holdings on the exchange.  <br />
+## `/balances`
+
+Shows your holdings on the exchange.
+
 The list includes only non-empty balances, and estimates in USD and BTC.
 
 Next `/balances` requests will also show changes relative to previous data. The bot analyzes buys and sells on pair of the config-file, but it may be wrong, as it uses only balances, but not trades history.
 
 The command uses the exchange you set in the exchange field of the config. It is necessary to set up API keys as well.
 
-_Format_
+### Format
 
 `/balances`
 
-_Example_
+### Example
 
-`/balances`
+```cmd
+/balances
 
-Azbit balances: <br />
-`9 201.27923727 ADM (3 700.36923727 available & 5 500.91 frozen)` <br />
-`0.05603766 RES` <br />
-`97.02754082 USDT (63.22883482 available & 33.798706 frozen)` <br />
-`Total holdings ~ 209.69 USD or 0.00784110 BTC` <br />
+Azbit balances:
+9 201.27923727 ADM (3 700.36923727 available & 5 500.91 frozen) 
+0.05603766 RES 
+97.02754082 USDT (63.22883482 available & 33.798706 frozen)
+Total holdings ~ 209.69 USD or 0.00784110 BTC
 
-Changes: <br />
-`ADM: +117.31` <br />
-`USDT: −1.45405745` <br />
-`Total holdings +4.04 USD or +0.00017664 BTC` <br />
-`I've bought 117.31 ADM at 0.012395 USDT price.`
+Changes:
+ADM: +117.31
+USDT: −1.45405745
+Total holdings +4.04 USD or +0.00017664 BTC
+I've bought 117.31 ADM at 0.012395 USDT price.
+```
 
-## `/ORDERS`
-Show open orders on a trade pair. <br />
+## `/orders`
+
+Show open orders on a trade pair.
+
 The bot shows total open orders on exchange for a trade pair, and order number by type in internal storage. Total orders on a trade pair in storage may differ from real orders number on exchange: you’ve placed orders aside from the bot; API didn’t close an order, but reported as closed. It is a reference only. This difference the bot shows as Unknown orders.
 
-Next `/orders` requests will also show changes relative to previous data. <br />
+Next `/orders` requests will also show changes relative to previous data.
 
 Order types:
 
@@ -41,31 +47,34 @@ Order types:
 
 The command uses the exchange you set in the exchange field of the config. It is necessary to set up API keys as well.
 
-_Format_
+### Format
 
 `/orders [trade pair]`
 
 If you omit a trading pair, a bot will use pair from the config-file.
 
-_Example_
+### Example
 
-`/orders adm/usdt`
+```cmd
+/orders adm/usdt
 
-`Azbit open orders for ADM/USDT pair: 2 (+1).`
-<br />
-`Orders in my database:` <br />
-`Market making: 0,` <br />
-`Dynamic order book: 0,` <br />
-`Liquidity: 0,`
-`Price watcher: 0,` <br />
-`Manual: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells,` <br />
-`All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.` <br />
-<br />
-`Orders which are not in my database (Unknown orders): 0.`
+Azbit open orders for ADM/USDT pair: 2 (+1).
+
+Orders in my database:
+Market making: 0,
+Dynamic order book: 0,
+Liquidity: 0,
+Price watcher: 0,
+Manual: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells,
+All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.
+
+Orders which are not in my database (Unknown orders): 0.
+```
 
 
-## `/STATS`
-Shows stats on a trading pair. <br />
+## `/stats`
+Shows stats on a trading pair.
+
 Information includes general trading statistics for a day, and trading stats for a day, a month, and for all the time.
 
 `/stats` command uses the exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
@@ -78,15 +87,19 @@ If you omit trading pair, a bot will use pair from the config-file.
 
 _Example_
 
-`/stats adm/usdt`
+```cmd
+/stats adm/usdt
 
-`Azbit 24h stats for ADM/USDT pair:` <br />
-`Vol: 68 956.18 ADM & 690.848578 USDT.` <br />
-`Low: 0.009470, high: 0.010455, delta: 0.000985 USDT (9.89%).` <br />
-`Bid: 0.009557, ask: 0.009584, spread: 0.000027 USDT (0.28%).`
+Azbit 24h stats for ADM/USDT pair:
+Vol: 68 956.18 ADM & 690.848578 USDT.
+Low: 0.009470, high: 0.010455, delta: 0.000985 USDT (9.89%).
+Bid: 0.009557, ask: 0.009584, spread: 0.000027 USDT (0.28%).
+```
 
-## `/RATES`
-Shows market price for a coin <br />
+## `/rates`
+
+Shows market price for a coin
+
 The bot gets rates from infoService and from an exchange. Rates from an exchange also includes bid, ask and spread.
 
 InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates form MOEX, Coinmarketcap, CryptoCompare and Coingecko. Default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the infoservice field of the config file, or [ask us](https://marketmaking.app/contact/) to add it to a default one.
@@ -101,18 +114,22 @@ If you pass a pair, the bot shows rates from an exchange also.
 
 _Example_
 
-`/rates adm/usdt`
+```cmd
+/rates adm/usdt`
 
-`Global market rates for ADM:` <br />
-`ADM/USD: 0.01478896, ADM/RUB: 1.18451463, ADM/EUR: 0.01377346,` <br />
-`ADM/CNY: 0.10474922, ADM/JPY: 2.07867087, ADM/BTC: 5.5e-7,` <br />
-`ADM/ETH: 0.00000812, ADM/KRW: 19.55818948.` <br />
+Global market rates for ADM:
+ADM/USD: 0.01478896, ADM/RUB: 1.18451463, ADM/EUR: 0.01377346,
+ADM/CNY: 0.10474922, ADM/JPY: 2.07867087, ADM/BTC: 5.5e-7,
+ADM/ETH: 0.00000812, ADM/KRW: 19.55818948.
 
-`Azbit rates for ADM/USDT pair:`<br />
-`Bid: 0.0102, ask: 0.0110, spread: 0.0008 USDT (7.27%).`
+Azbit rates for ADM/USDT pair:
+Bid: 0.0102, ask: 0.0110, spread: 0.0008 USDT (7.27%).
+```
 
-## `/CALC`
-Calculates value of one coin in another. <br />
+## `/calc`
+
+Calculates value of one coin in another.
+
 Uses market data from InfoService and from exchange.
 
 InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates form MOEX, Coinmarketcap, CryptoCompare and Coingecko. Default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the infoservice field of the config file, or [ask us](https://marketmaking.app/contact/) to add it to a default one.
@@ -125,15 +142,18 @@ _Format_
 
 _Example_
 
-`/calc 2.05 BTC in USDT`
+```cmd
+/calc 2.05 BTC in USDT
 
-`Global market value of 2.05 BTC equals 55 241.17488547 USDT.`
+Global market value of 2.05 BTC equals 55 241.17488547 USDT.
 
-`Azbit value of 2.05 BTC:` <br />
-`Bid: 55 403.62800000 USDT, ask: 55 434.05000000 USDT.`
+Azbit value of 2.05 BTC:
+Bid: 55 403.62800000 USDT, ask: 55 434.05000000 USDT.
+```
 
-## `/START`
-Starts the bot. <br />
+## `/start`
+
+Starts the bot.
 
 Possible trading strategies:
 
@@ -143,15 +163,18 @@ _Format_
 
 `/start [strategy]`
 
-__Example__
+_Example_
 
-`/start ld 100 USDT 10 2%`
+```cmd
+/start ld 100 USDT 10 2%
 
 The bot will show current price information and ask for a confirmation. If you agree, confirm with `/y` command.
 
 Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% step, starting from the middle of 0.000154 USDT on ADM/USDT pair.
+```
 
-## `/STOP`
+## `/stop`
+
 Stops (pauses) trading.
 
 _Format_
@@ -160,12 +183,16 @@ _Format_
 
 _Example_
 
-`/stop`
+```cmd
+/stop
 
 Trading on ADM/USDT pair stopped.
+```
 
-## `/BUY`
-Places an order to buy tokens. <br />
+## `/buy`
+
+Places an order to buy tokens.
+
 Buys tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about buy orders in the internal database with man type. See `/orders`.
 Some exchanges don’t create market orders by API, you need to use website instead.
 
@@ -185,16 +212,20 @@ You can set a volume in tokens (amount), or in quote-currency (quote). Note: on 
 
 _Examples_
 
-`/buy ADM/USDT amount=200 price=0.005`
+```cmd
+/buy ADM/USDT amount=200 price=0.005
 
 Order placed to buy 200 ADM at 0.005 USDT. Order Id: 07aa2246-1508-411c-a29b-8b59bdf9dbbc.
 
-`/buy ADM/USDT quote=0.01 price=0.005`
+/buy ADM/USDT quote=0.01 price=0.005
 
 Order placed to buy 2 ADM at 0.005 USDT. Order Id: f5300923-67ed-4ce0-82d7-0ce8ed143e52.
+```
 
-## `/SELL`
-Places an order to sell tokens. <br />
+## `/sell`
+
+Places an order to sell tokens.
+
 Sells tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about sell orders in the internal database with man type. See `/orders`.
 Some exchanges don’t create market orders by API, you need to use website instead.
 
@@ -214,11 +245,14 @@ You can set a volume in tokens (amount), or in quote-currency (quote). Note: on 
 
 _Examples_
 
-`/sell ADM/USDT amount=400 price=5`
+```cmd
+/sell ADM/USDT amount=400 price=5
 
 Order placed to sell 400 ADM at 5 USDT. Order Id: 8e3258c8-564c-4c98-968a-91300ebb1762.
+```
 
-## `/CLEAR`
+## `/clear`
+
 Cancel active orders on a trading pair.
 The list of active orders available with `/orders` command.
 
@@ -234,12 +268,16 @@ See types of orders with `/orders`. If instead specify all, the bot will request
 
 _Example_
 
-`/clear adm/usdt all`
+```cmd
+/clear adm/usdt all
 
-`Successfully closed 2 of 2 orders: 2 of 2 locally stored, and 0 of 0 received from exchange.`
+Successfully closed 2 of 2 orders: 2 of 2 locally stored, and 0 of 0 received from exchange.
+```
 
-## `/Y`
-Confirms a command execution. <br />
+## `/y`
+
+Confirms a command execution.
+
 If there is a command in the bot's memory that requested confirmation, `/y` will execute it.
 
 _Format_
@@ -248,12 +286,16 @@ _Format_
 
 _Example_
 
-`/y`
+```cmd
+/y
 
-`Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% step, starting from the middle of 0.000154 USDT on ADM/USDT pair.`
+Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% step, starting from the middle of 0.000154 USDT on ADM/USDT pair.
+```
 
-## `/DEPOSIT`
-Shows a deposit address for a coin.<br/>
+## `/deposit`
+
+Shows a deposit address for a coin.
+
 An exchange provides a deposit address. Some exchanges don’t create deposit addresses by API, you need to use website instead.
 
 You can get current asset balances with `/balances` command.
@@ -266,16 +308,20 @@ _Format_
 
 _Example_
 
-`/deposit adm`
+```cmd
+/deposit adm
 
-`The deposit addresses for ADM on Azbit:
-350: U11800316764752172108`
+The deposit addresses for ADM on Azbit:
+350: U11800316764752172108
+```
 
-## `/VERSION`
-Shows the bot's application version. <br />
+## `/version`
+
+Shows the bot's application version.
+
 Shows the bot’s software version from the `package.json` file.
 
-Check the actual version regularly on [Github](https://github.com/Adamant-im/adamant-coinoptimus).
+Check the actual version regularly on [GitHub](https://github.com/Adamant-im/adamant-coinoptimus).
 
 _Format_
 
@@ -283,12 +329,15 @@ _Format_
 
 _Example_
 
-`/version`
+```cmd
+/version
 
-`I am running on adamant-coinoptimus software version 1.0.0. Revise code on ADAMANT's GitHub.`
+I am running on adamant-coinoptimus software version 1.0.0. Revise code on ADAMANT's GitHub.
+```
 
-## `/HELP`
-Shows help on the bot. <br />
+## `/help`
+
+Shows help on the bot.
 
 _Format_
 

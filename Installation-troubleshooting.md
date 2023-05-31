@@ -1,3 +1,5 @@
+# Installation Troubleshooting
+
 If you have troubles with installing the bot, try this:
 
 - Check whether Mongo DB is installed on your computer by `mongod -v` command. If your terminal says there's no command like that, you should try installing Mongo DB again;
@@ -5,7 +7,7 @@ If you have troubles with installing the bot, try this:
 - Check whether or not you have `node_modules` folder. If not, run `npm install` in terminal;
 - Double-check every field required to fill by you in the config. For your convenience we attach a sample of config:
 
-```
+```json
 {
   /**
     The bot's secret passphrase. Create separate ADM account for the bot.
@@ -106,5 +108,4 @@ If you have troubles with installing the bot, try this:
   /** Minimal amount of USDT to confirm buy/sell/fill commands **/
   "amount_to_confirm_usd": 100
 }
-
 ```
