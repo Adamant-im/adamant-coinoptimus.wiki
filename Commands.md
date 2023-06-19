@@ -2,9 +2,9 @@
 
 Shows your holdings on the exchange.
 
-The list includes only non-empty balances, and estimates in USD and BTC.
+The list includes only non-empty balances and estimates in USD and BTC.
 
-Next `/balances` requests will also show changes relative to previous data. The bot analyzes buys and sells on pair of the config-file, but it may be wrong, as it uses only balances, but not trades history.
+Next `/balances` requests will also show changes relative to previous data. The bot analyzes buys and sells on pair of the config-file, but it may be wrong, as it uses only balances, not trades history.
 
 The command uses the exchange you set in the exchange field of the config. It is necessary to set up API keys as well.
 
@@ -32,37 +32,35 @@ I've bought 117.31 ADM at 0.012395 USDT price.
 
 ## `/orders`
 
-Show open orders on a trade pair.
+Show open orders on a trading pair.
 
-The bot shows total open orders on exchange for a trade pair, and order number by type in internal storage. Total orders on a trade pair in storage may differ from real orders number on exchange: you’ve placed orders aside from the bot; API didn’t close an order, but reported as closed. It is a reference only. This difference the bot shows as Unknown orders.
+The bot shows total open orders in exchange for a trade pair, and order number by type in internal storage. Orders in the storage may differ from actual orders on exchange: you’ve placed orders aside from the bot; API didn’t close an order but reported it as closed. It is a reference only. This difference the bot shows as `Unknown` orders.
 
-Next `/orders` requests will also show changes relative to previous data.
+Next `/orders` requests will also show changes relative to the previous data.
 
 Order types:
 
-- Manual orders—orders you’ve placed with `/buy`, `/sell`, commands.
-- Total—total orders in the bot’s storage.
+- `Manual` Orders you’ve placed with `/buy` and `/sell` commands
+- `Ladder` Orders that the bot placed with the Ladder/Grid trading
+- `Total` Total orders
 
-The command uses the exchange you set in the exchange field of the config. It is necessary to set up API keys as well.
+The command uses the exchange you set in the exchange field of the config.
 
 ### Format
 
-`/orders [trade pair]`
+`/orders [trading pair]`
 
-If you omit a trading pair, a bot will use pair from the config-file.
+If you omit a trading pair, a bot will use the pair from the config-file.
 
 ### Example
 
-```cmd
+```text
 /orders adm/usdt
 
 Azbit open orders for ADM/USDT pair: 2 (+1).
 
 Orders in my database:
-Market making: 0,
-Dynamic order book: 0,
-Liquidity: 0,
-Price watcher: 0,
+Ladder: 0,
 Manual: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells,
 All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.
 
@@ -75,7 +73,7 @@ Shows stats on a trading pair.
 
 Information includes general trading statistics for a day, and trading stats for a day, a month, and for all the time.
 
-`/stats` command uses the exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
+`/stats` command uses the exchange you set in the exchange field of the config.
 
 ### Format
 
@@ -85,7 +83,7 @@ If you omit trading pair, a bot will use pair from the config-file.
 
 ### Example
 
-```cmd
+```text
 /stats adm/usdt
 
 Azbit 24h stats for ADM/USDT pair:
