@@ -1,9 +1,9 @@
-If you have troubles with installing the bot, try this:
+If you have trouble running the bot, try this:
 
-- Check whether Mongo DB is installed on your computer by `mongod -v` command. If your terminal says there's no command like that, you should try installing Mongo DB again;
-- Check whether Node.js is installed on your computer by `node -v` command. If your terminal says there's no command like that, you should try installing Node.js again;
-- Check whether or not you have `node_modules` folder. If not, run `npm install` in terminal;
-- Double-check every field required to fill by you in the config. For your convenience we attach a sample of config:
+- Check whether Mongo DB is installed with `mongod -v` command. If your terminal says there's no command like that, try installing Mongo DB again.
+- Check whether Node.js is installed with `node -v` command. If your terminal says there's no command like that, try installing Node.js again.
+- Check whether or not you have `node_modules` folder in the bot's directory. If not, run `npm install` in the terminal.
+- Check every field required to fill by you in the config. For your convenience, we attach a sample of the config:
 
 ```jsonc
 {
@@ -54,32 +54,35 @@ If you have troubles with installing the bot, try this:
   /** List of supported exchanges **/
   "exchanges": [
     "P2PB2B",
-    "Azbit"
+    "Azbit",
+    "Binance",
+    "StakeCube",
+    "Bitfinex"
   ],
 
   /** Exchange to work with. Case insensitive. **/
-  "exchange": "P2PB2B",
+  "exchange": "Bitfinex",
 
   /** Pair to trade in regular Base/Quote format **/
   "pair": "ADM/USDT",
 
   /** Exchange's account API key for connection **/
-  "apikey": "d2157308c69053916a804322876472347",
+  "apikey": "d2157308c69053916a80432287647112347",
 
   /** Exchange's account API secret for connection **/
-  "apisecret": "b4a34e517e445445664e6630372889f0",
+  "apisecret": "b4a34e517e445445664e663037211889f0",
 
   /** Exchange's account trade password (if required by exchange) **/
   "apipassword": "",
 
   /** How to reply to admin in-chat, if first unknown command received **/
-  "welcome_string": "Hi! 😊 I'm a CoinOptimus trade bot. ℹ️ Learn more on https://github.com/Adamant-im/adamant-coinoptimus or type **/help**.",
+  "welcome_string": "Hi! 😊 I'm ADM/USDT@Bitfinex CoinOptimus trade bot. ℹ️ Learn more on https://github.com/Adamant-im/adamant-coinoptimus or type **/help**.",
 
   /** Bot's name for notifications **/
-  "bot_name": "Lovely CoinOptimus Bot",
+  "bot_name": "ADM/USDT@Bitfinex CoinOptimus Bot",
 
   /** ADAMANT addresses for notifications and monitoring. Optional. **/
-  "adamant_notify": [""],
+  "adamant_notify": ["U2763812738848216433"],
 
   /** ADAMANT addresses for priority notifications. Optional. **/
   "adamant_notify_priority": [],
