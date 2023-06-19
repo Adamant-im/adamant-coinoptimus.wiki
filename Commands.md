@@ -14,7 +14,7 @@ The command uses the exchange you set in the exchange field of the config. It is
 
 ### Example
 
-```cmd
+```text
 /balances
 
 Azbit balances:
