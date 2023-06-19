@@ -1,22 +1,34 @@
 ## Terminology
 
-1. `Passphrase` is essentially a password, or to be more specific, a phrase which consists 12 words and gives you access to your ADAMANT account
-2. `admin_accounts` is a field in bot's config. Definition from the config itself: _ADAMANT accounts to accept commands from. Commands from other accounts will not be executed._ In other words, you gotta have 2 separate ADAMANT accounts, one of which you will use as admin account and send the commands from it, the other one you will leave to the bot and provide it's `passphrase` in config.
+1. `Account` is an account in the ADAMANT blockchain, an entity that can send and receive transactions and messages. Account addresses are public and look like `U1407733406047016223`.
+2. `PassPhrase` is essentially a password, or, more specifically, a phrase that consists of 12 words and *gives access to an ADAMANT account*. Passphrases are private; keep them secret.
+
+[How to create accounts in ADAMANT](https://medium.com/adamant-im/how-to-start-with-a-blockchain-messenger-54d1eb9704e6).
 
 ## Set up
 
 1. Follow [README.md](https://github.com/Adamant-im/adamant-coinoptimus/blob/master/README.md) to install the bot;
-2. Fill the config.
-    1. Set bot’s `passPhrase` — create a separate ADAMANT account for it
-    2. `admin_accounts` — add your own ADAMANT account from which you’ll send commands to bot
-    3. Set `exchange` to cryptocurrency exchange you have chosen, `pair`, and `apikey`/`apisecret`.
+2. Fill in the necessary fields in the config file:
+
+- `passPhrase` The bot's secret passphrase. Create a separate ADM account for the bot. Bot's ADM address will correspond to this passphrase. You'll contact this address via ADAMANT Messenger to manage the bot.
+- `admin_accounts` Add your ADAMANT account address from which you’ll send commands to the bot. You gotta have 2 separate ADAMANT accounts, one of which you will use as an admin account and send the commands from it; the other one you will leave to the bot and provide its `passPhrase` in config.
+- Set `exchange` to the cryptocurrency exchange where the bot will work, and a trade `pair`
+- API keys to access your account on exchange: `apikey` & `apisecret`
+
+3. Start the bot.
+
+When you provide API keys for trading, consider:
+
+- Create separate keys for the CoinOptimus bot. Don’t use this account for other bots.
+- Top up this account with enough, but not an excessive amount of coins. Start with a lower balance, and then consider topping up more.
+- Don’t provide withdrawal rights to API keys, only read+trading
 
 ## Basics
 
-1. Make sure everything is alright with the installation. Double-check the config comparing it to example in [Installation troubleshooting](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Installation-troubleshooting);
-2. Start a chat with the bot. The bot will ignore contacts from accounts not in `admin_accounts`;
-3. Rename the bot. You can name it like `Test CoinOptimus [Pair@Exchange]` for your convenience. [Info about chats](https://medium.com/adamant-im/how-to-start-with-a-blockchain-messenger-54d1eb9704e6) in ADAMANT Messenger helps on this;
-4. Send `/balances` command to it (note: all the commands start with slash /), and you should get a reply:
+1. Make sure everything is alright with the installation. [Installation troubleshooting](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Installation-troubleshooting).
+2. Start a chat with the bot. The bot will ignore contacts from accounts not included in `admin_accounts`.
+3. Name the bot like `Test CoinOptimus [Pair@Exchange]` for your convenience
+4. Send `/balances` command to the bot (note: all the commands start with slash `/`), and you should get a reply:
 
 ```cmd
 P2PB2B balances:
@@ -33,35 +45,28 @@ You are all set!
 
 ## Start trading
 
-To start trading with Ladder/ Grid strategy, [see this page](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Ladder-Algorithm-Explained#enable--disable-ladder-module).
-
-## Stopping
-
-If you want to stop (pause) the bot, run the command: `/stop`.
-It will pause trading, but it will not cancel open orders. Use `/clear all` command to cancel orders. **Note:** it will cancel all orders, including those placed via exchange’s website.
-
-## Manual orders
+To start trading with Ladder/ Grid strategy, follow [Ladder trading](./Ladder-Algorithm-Explained#enable--disable-ladder-module).
 
 You can place manual `/buy` and `/sell` orders. If you need to remove some type of orders, use `/clear` command.
+
 Try:
 
 `/buy ADM/USDT amount=200 price=0.005`
 
 The bot will place an order to buy 200 USD at 0.005 USDT price.
 
+See [Commands](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Commands) to read the command reference.
+
 ## Notifications
 
-The bot sends notifications on warnings and errors, which you’ll probably want to handle. For example, balance is not enough.
-To add notifications, you need to specify this in the config.
+A bot sends notifications on warnings and errors, which you’ll probably want to handle. For example, balance is not enough.
 
-1. Find and copy your ADAMANT address: open ADAMANT Messenger - navigate to "account" section - click on "share" icon and select "copy address".
-2. Open your config. Then, with control + F (cmd + F on MacOS) search for "adamant_notify" field.
-3. Paste your ADAMANT address. It should look like this:
+The CoinOptimus supports notifications in ADAMANT Messenger, Slack, and Discord. F. e., to add notifications in ADAMANT, fill in the config:
+
+1. Find and copy your ADAMANT address: open ADAMANT Messenger ⟶ navigate to `Account` section ⟶ tap on the ADM address icon ⟶ Copy address
+2. Open the bot's config
+3. Paste your ADAMANT address to `adamant_notify`. It will look like this:
 
 `"adamant_notify": ["U4831643402757107438"],`
 
-You're done. Now you will get notifications for warnings and errors.
-
-## More info
-
-See [Commands](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Commands)
+Now you will get notifications for warnings and errors.
