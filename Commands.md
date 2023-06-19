@@ -6,7 +6,7 @@ The list includes only non-empty balances and estimates in USD and BTC.
 
 Next `/balances` requests will also show changes relative to previous data. The bot analyzes buys and sells on pair of the config-file, but it may be wrong, as it uses only balances, not trades history.
 
-The command uses the exchange you set in the exchange field of the config. It is necessary to set up API keys as well.
+The command uses the exchange you set in the `exchange` field of the config. It is necessary to set up API keys as well.
 
 ### Format
 
@@ -44,7 +44,7 @@ Order types:
 - `Ladder` Orders that the bot placed with the Ladder/Grid trading
 - `Total` Total orders
 
-The command uses the exchange you set in the exchange field of the config.
+The command uses the exchange you set in the `exchange` field of the config.
 
 ### Format
 
@@ -73,7 +73,7 @@ Shows stats on a trading pair.
 
 Information includes general trading statistics for a day, and trading stats for a day, a month, and for all the time.
 
-`/stats` command uses the exchange you set in the exchange field of the config.
+`/stats` command uses the exchange you set in the `exchange` field of the config.
 
 ### Format
 
@@ -94,13 +94,13 @@ Bid: 0.009557, ask: 0.009584, spread: 0.000027 USDT (0.28%).
 
 ## `/rates`
 
-Shows market price for a coin
+Shows the market price for a coin.
 
-The bot gets rates from infoService and from an exchange. Rates from an exchange also includes bid, ask and spread.
+The bot gets rates from infoService and from an exchange. Rates from an exchange also include bid, ask and spread.
 
-InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates form MOEX, Coinmarketcap, CryptoCompare and Coingecko. Default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the infoservice field of the config file, or [ask us](https://marketmaking.app/contact/) to add it to a default one.
+InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates from MOEX, Coinmarketcap, CryptoCompare, and Coingecko. The default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the `infoservice` field of the config file.
 
-`/rates` command uses exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
+`/rates` command uses the exchange you set in the `exchange` field of the config. It might be necessary to set up API keys as well.
 
 ### Format
 
@@ -130,15 +130,15 @@ Uses market data from InfoService and from exchange.
 
 InfoService is an [ADAMANT currency rates provider](https://github.com/Adamant-im/adamant-currencyinfo-services), which fetches and stores rates form MOEX, Coinmarketcap, CryptoCompare and Coingecko. Default is https://info.adamant.im. If it doesn't store a coin you need, run your own infoService and specify it in the infoservice field of the config file, or [ask us](https://marketmaking.app/contact/) to add it to a default one.
 
-The command uses an exchange you set in the exchange field of the config. It might be necessary to set up API keys as well.
+The command uses an exchange you set in the `exchange` field of the config.
 
 ### Format
 
-`/calc [amount] [coin-1] in [coin-2]`
+`/calc [amount] [coin1] in [coin2]`
 
 ### Example
 
-```cmd
+```text
 /calc 2.05 BTC in USDT
 
 Global market value of 2.05 BTC equals 55 241.17488547 USDT.
@@ -153,7 +153,7 @@ Starts the bot.
 
 Possible trading strategies:
 
-- Ladder / Grid strategy. Bot places many orders to buy and sell tokens with prices starting from the spread. When closest to spread order is filled, a bot adds the same order to the opposite side, following the rule "buy lower than you sell, and sell higher than you buy". It works best on volatile market.
+- `ld` [Ladder/Grid strategy](./Ladder-Algorithm-Explained)
 
 ### Format
 
@@ -161,7 +161,7 @@ Possible trading strategies:
 
 ### Example
 
-```cmd
+```text
 /start ld 100 USDT 10 2%
 
 The bot will show current price information and ask for a confirmation. If you agree, confirm with `/y` command.
@@ -179,20 +179,21 @@ Stops (pauses) trading.
 
 ### Example
 
-```cmd
+```text
 /stop
 
 Trading on ADM/USDT pair stopped.
 ```
 
-## `/buy`
+## `/buy` and `/sell`
 
-Places an order to buy tokens.
+Places an order to buy or sell tokens.
 
-Buys tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about buy orders in the internal database with man type. See `/orders`.
-Some exchanges don’t create market orders by API, you need to use website instead.
+Buys/sells tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about buy orders in the internal database with `man` type. See `/orders` command.
 
-The `/buy` command is a “manual” buy order, and independent from trading.
+Some exchanges don’t create market orders by API.
+
+The commands are “manual” buy/sell orders independent of trading.
 
 Depending on the price, a placed order can go to the order book or executes immediately.
 
@@ -200,15 +201,15 @@ Depending on the price, a placed order can go to the order book or executes imme
 
 `/buy [trading pair] [amount= or quote=] [price=]`
 
-If you omit a trading pair, a bot will place an order for pair from the config-file.
+If you omit a trading pair, a bot will place an order for the pair from the config-file.
 
-If you have not specified a price, the bot will place an order at a market price. Same as price=market.
+If you have not specified a price, the bot will place an order at a market price. Same as `price=market`.
 
-You can set a volume in tokens (amount), or in quote-currency (quote). Note: on some exchanges, buying at market price available only with quote. Note: for `ADM/BTC`, ADM token is a base, and BTC is a quote currency.
+You can set a volume in tokens `amount`, or in quote-currency `quote`. Note: on some exchanges, buying at a market price is available only with `quote`.
 
 ### Examples
 
-```cmd
+```text
 /buy ADM/USDT amount=200 price=0.005
 
 Order placed to buy 200 ADM at 0.005 USDT. Order Id: 07aa2246-1508-411c-a29b-8b59bdf9dbbc.
@@ -218,49 +219,19 @@ Order placed to buy 200 ADM at 0.005 USDT. Order Id: 07aa2246-1508-411c-a29b-8b5
 Order placed to buy 2 ADM at 0.005 USDT. Order Id: f5300923-67ed-4ce0-82d7-0ce8ed143e52.
 ```
 
-## `/sell`
-
-Places an order to sell tokens.
-
-Sells tokens at a market price, or places an order in the order book—that are market and limit orders. The bot stores information about sell orders in the internal database with man type. See `/orders`.
-Some exchanges don’t create market orders by API, you need to use website instead.
-
-The `/sell` command is a “manual” buy order, and independent from trading.
-
-Depending on the price, a placed order can go to the order book or executes immediately.
-
-### Format
-
-`/sell [trading pair] [amount= or quote=] [price=]`
-
-If you omit a trading pair, a bot will place an order for pair from the config-file.
-
-If you have not specified a price, the bot will place an order at a market price. Same as price=market.
-
-You can set a volume in tokens (amount), or in quote-currency (quote). Note: on some exchanges, selling at market price available only with amount. Note: for `ADM/BTC`, ADM token is a base, and BTC is a quote currency.
-
-### Examples
-
-```cmd
-/sell ADM/USDT amount=400 price=5
-
-Order placed to sell 400 ADM at 5 USDT. Order Id: 8e3258c8-564c-4c98-968a-91300ebb1762.
-```
-
 ## `/clear`
 
-Cancel active orders on a trading pair.
-The list of active orders available with `/orders` command.
+Cancel active orders on a trading pair. The list of active orders is available with `/orders` command.
 
-`/clear` command cancels orders on the exchange you set in the exchange field of the config.
+`/clear` command cancels orders on the exchange you set in the `exchange` field of the config.
 
 ### Format
 
 `/clear [trade pair] [type or all] [force]`
 
-If you omit a trading pair, a bot will cancel orders on pair from the config-file.
+If you omit a trading pair, a bot will cancel orders on the pair from the config-file.
 
-See types of orders with `/orders`. If instead specify all, the bot will request all active orders on a trading pair from exchange, and cancel them. Since the exchange API may have a limit on the number of requests, use the parameter force to make several iterations.
+See types of orders with `/orders`. If instead specify all, the bot will request all active orders on a trading pair from exchange, and cancel them. Since the exchange API may have a limit on the number of requests, use the parameter `force` to make several iterations.
 
 ### Example
 
@@ -274,7 +245,7 @@ Successfully closed 2 of 2 orders: 2 of 2 locally stored, and 0 of 0 received fr
 
 Confirms a command execution.
 
-If there is a command in the bot's memory that requested confirmation, `/y` will execute it.
+If a command in the bot's memory is requested for confirmation, `/y` will execute it.
 
 ### Format
 
@@ -292,11 +263,11 @@ Starting Ladder/ Grid strategy with 10 ~100 USDT orders on each side with 2% ste
 
 Shows a deposit address for a coin.
 
-An exchange provides a deposit address. Some exchanges don’t create deposit addresses by API, you need to use website instead.
+An exchange provides a deposit address. Some exchanges don’t create deposit addresses by API, you need to use the website instead.
 
 You can get current asset balances with `/balances` command.
 
-The command provides deposit addresses on the exchange you set in the exchange field of the config.
+The command provides deposit addresses on the exchange you set in the `exchange` field of the config.
 
 ### Format
 
