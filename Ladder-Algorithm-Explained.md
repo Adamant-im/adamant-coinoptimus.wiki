@@ -100,4 +100,4 @@ To start the Ladder/ Grid strategy with 30 ~100 USDT orders on each side with a 
 
 To disable the ladder module:
 
-- `/stop ld`
+`/stop ld`
