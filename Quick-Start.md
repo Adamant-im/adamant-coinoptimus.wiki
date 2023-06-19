@@ -45,7 +45,7 @@ You are all set!
 
 ## Start trading
 
-To start trading with Ladder/ Grid strategy, follow [Ladder trading](./Ladder-Algorithm-Explained#enable--disable-ladder-module).
+To start trading with Ladder/ Grid strategy, follow the [Ladder trading](./Ladder-Algorithm-Explained#enable--disable-ladder-module).
 
 You can place manual `/buy` and `/sell` orders. If you need to remove some type of orders, use `/clear` command.
 
@@ -55,7 +55,7 @@ Try:
 
 The bot will place an order to buy 200 USD at 0.005 USDT price.
 
-See [Commands](https://github.com/Adamant-im/adamant-coinoptimus/wiki/Commands) to read the command reference.
+See [[Commands]] to read the command reference.
 
 ## Notifications
 
