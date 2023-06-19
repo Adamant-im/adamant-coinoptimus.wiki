@@ -1,3 +1,5 @@
+Optimal ladder/grid trade strategy: when a bot places many orders to buy and sell tokens with prices starting from the spread. When the closest to spread order is filled, a bot adds the same order to the opposite side, following the rule "buy lower than you sell, and sell higher than you buy". It works best in a volatile market.
+
 ## Abbreviations
 
 - `hb` — highest bid
