@@ -32,27 +32,28 @@ I've bought 117.31 ADM at 0.012395 USDT price.
 
 ## `/orders`
 
-Show open orders on a trading pair.
+Shows open orders and their details on a trading pair.
 
 The bot shows total open orders in exchange for a trade pair, and order number by type in internal storage. Orders in the storage may differ from actual orders on exchange: you’ve placed orders aside from the bot; API didn’t close an order but reported it as closed. It is a reference only. This difference the bot shows as `Unknown` orders.
 
 Next `/orders` requests will also show changes relative to the previous data.
 
+To show orders details, specify an order type. To include additional information in the details, specify `full`.
+
 Order types:
 
-- `Manual` Orders you’ve placed with `/buy` and `/sell` commands
-- `Ladder` Orders that the bot placed with the Ladder/Grid trading
-- `Total` Total orders
+- `man`: `Manual` Orders you’ve placed with `/buy` and `/sell` commands
+- `ld`: `Ladder` Orders that the bot placed with the Ladder/Grid trading
 
 The command uses the exchange you set in the `exchange` field of the config.
 
 ### Format
 
-`/orders [trading pair]`
+`/orders [trading pair] [type] [full]`
 
 If you omit a trading pair, a bot will use the pair from the config-file.
 
-### Example
+### Examples
 
 ```text
 /orders adm/usdt
@@ -67,8 +68,24 @@ All types: 2 (+1) — 10.01000000 USDT buys & 0.00000000 ADM sells.
 Orders which are not in my database (Unknown orders): 0.
 ```
 
+```text
+/orders adm/usdt ld
+
+StakeCube ld-orders for ADM/USDT pair: 10.
+04 sell 3869.12440 ADM @0.0256 USDT for 98.0028 USDT Open
+03 sell 3634.35859 ADM @0.0249 USDT for 99.5852 USDT Partly filled
+02 sell 4187.67705 ADM @0.0242 USDT for 100.9892 USDT Open
+01 sell 4294.83420 ADM @0.0235 USDT for 98.0596 USDT Open
+00 sell 4009.91926 ADM @0.0228 USDT for 98.2724 USDT Partly filled
+00 buy 4663.40385 ADM @0.0215 USDT for 100.2666 USDT Open
+01 buy 4798.76326 ADM @0.0209 USDT for 98.7594 USDT Open
+02 buy 4924.98320 ADM @0.0203 USDT for 98.7176 USDT Open
+03 buy 5107.44011 ADM @0.0197 USDT for 100.0882 USDT Open
+04 buy 5191.79268 ADM @0.0191 USDT for 101.2083 USDT Open
+```
 
 ## `/stats`
+
 Shows stats on a trading pair.
 
 Information includes general trading statistics for a day, and trading stats for a day, a month, and for all the time.
