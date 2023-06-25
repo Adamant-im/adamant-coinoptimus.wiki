@@ -322,36 +322,37 @@ If you omit a trading pair, a bot will show info about the pair from the config-
 
 ### Example
 
-```cmd
+```text
 /pair ADM/USDT
 
 Azbit reported these details on ADM/USDT market:
 
 {
-"pairPlain": "ADM_USDT",
-"pairReadable": "ADM/USDT",
-"coin1": "ADM",
-"coin2": "USDT",
-"coin1Decimals": 8,
-"coin2Decimals": 8,
-"coin1Precision": 1e-8,
-"coin2Precision": 1e-8,
-"coin1MinAmount": null,
-"coin1MaxAmount": null,
-"coin2MinAmount": null,
-"coin2MaxAmount": null,
-"coin2MinPrice": null,
-"coin2MaxPrice": null,
-"minTrade": null
+  "pairPlain": "ADM_USDT",
+  "pairReadable": "ADM/USDT",
+  "coin1": "ADM",
+  "coin2": "USDT",
+  "coin1Decimals": 8,
+  "coin2Decimals": 8,
+  "coin1Precision": 1e-8,
+  "coin2Precision": 1e-8,
+  "coin1MinAmount": null,
+  "coin1MaxAmount": null,
+  "coin2MinAmount": null,
+  "coin2MaxAmount": null,
+  "coin2MinPrice": null,
+  "coin2MaxPrice": null,
+  "minTrade": null
 }
 ```
 
 ## `/params`
 
 Shows current trading parameters.
-The command shows parameters for the exchange you’ve specified in the exchange field of config-file. The bot stores parameters for every exchange in a separate file /trade/tradeParams_{exchange}.js.
 
-It is not recommended to change parameters in the file directly. If you are going to do this, stop the bot application first.
+The command shows parameters for the exchange you’ve specified in the exchange field of config-file. The bot stores parameters for every exchange in separate files, named `/trade/tradeParams_{exchange}.js`.
+
+It is not recommended to change the parameters in the file directly. If you are going to do this, stop the bot application first.
 
 ### Format
 
@@ -359,21 +360,21 @@ It is not recommended to change parameters in the file directly. If you are goin
 
 ### Example
 
-```cmd
+```text
 /params
 
 I am set to work with ADM/USDT pair on Azbit. Current trading settings:
 
 {
-"co_isActive": false,
-"co_strategy": "ld",
-"mm_ladderReInit": false,
-"mm_isLadderActive": true,
-"mm_ladderAmount": 5,
-"mm_ladderAmountCoin": "USDT",
-"mm_ladderCount": 2,
-"mm_ladderPriceStepPercent": 2,
-"mm_ladderMidPrice": null,
-"mm_ladderMidPriceType": "Calculated"
+  "co_isActive": false,
+  "co_strategy": "ld",
+  "mm_ladderReInit": false,
+  "mm_isLadderActive": true,
+  "mm_ladderAmount": 5,
+  "mm_ladderAmountCoin": "USDT",
+  "mm_ladderCount": 2,
+  "mm_ladderPriceStepPercent": 2,
+  "mm_ladderMidPrice": 0.025,
+  "mm_ladderMidPriceType": "Calculated"
 }
 ```
